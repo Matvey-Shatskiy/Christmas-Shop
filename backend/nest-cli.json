@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "microservices/gateway/src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": false
+  },
+  "monorepo": true,
+  "root": "microservices/gateway",
+  "projects": {
+    "gateway": {
+      "type": "application",
+      "root": "microservices/gateway",
+      "entryFile": "main",
+      "sourceRoot": "microservices/gateway/src",
+      "compilerOptions": {
+        "tsConfigPath": "microservices/gateway/tsconfig.app.json"
+      }
+    },
+    "user-service": {
+      "type": "application",
+      "root": "microservices/user-service",
+      "entryFile": "main",
+      "sourceRoot": "microservices/user-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "microservices/user-service/tsconfig.app.json"
+      }
+    },
+    "catalog-service": {
+      "type": "application",
+      "root": "microservices/catalog-service",
+      "entryFile": "main",
+      "sourceRoot": "microservices/catalog-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "microservices/catalog-service/tsconfig.app.json"
+      }
+    },
+    "order-service": {
+      "type": "application",
+      "root": "microservices/order-service",
+      "entryFile": "main",
+      "sourceRoot": "microservices/order-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "microservices/order-service/tsconfig.app.json"
+      }
+    },
+    "common": {
+      "type": "library",
+      "root": "libs/common",
+      "sourceRoot": "libs/common/src"
+    }
+  }
+}
