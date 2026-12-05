@@ -3,6 +3,7 @@ import {
   FullCatalogItem,
   CreateCatalogItemDto,
   PreviewCatalogItem,
+  PreviewCatalogItemPaginated,
 } from './dtos';
 
 const REACT_APP_API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:3000';
@@ -21,13 +22,41 @@ export const catalogApi = createApi({
   }),
   tagTypes: ['Catalog'],
   endpoints: (builder) => ({
-    getAllItemsForPreview: builder.query<PreviewCatalogItem[], void>({
-      query: () => '/catalog',
-      transformResponse: (response: PreviewCatalogItem[]) =>
-        response.map((item) => ({
+    getAllItemsForPreview: builder.query<
+      PreviewCatalogItemPaginated,
+      {
+        page: number;
+        limit: number;
+        isHot: boolean;
+        search?: string;
+        minPrice: number;
+        maxPrice: number;
+        sortBy: string;
+        category?: string[];
+      }
+    >({
+      query: ({ page, limit, search, isHot, minPrice, maxPrice, sortBy, category }) => {
+        const params = new URLSearchParams({
+          page: String(page),
+          limit: String(limit),
+          isHot: String(isHot),
+          search: search ?? '',
+          minPrice: String(minPrice),
+          maxPrice: String(maxPrice),
+          sortBy,
+        });
+
+        category?.forEach((cat) => params.append('category', cat));
+
+        return `catalog?${params.toString()}`;
+      },
+      transformResponse: (response: PreviewCatalogItemPaginated) => ({
+        ...response,
+        items: response.items.map((item) => ({
           ...item,
           cost: Number(item.cost),
         })),
+      }),
       providesTags: ['Catalog'],
     }),
 
@@ -58,7 +87,10 @@ export const catalogApi = createApi({
       invalidatesTags: ['Catalog'],
     }),
 
-    updateItemById: builder.mutation<FullCatalogItem, { id: string; updateData: Partial<CreateCatalogItemDto> }>({
+    updateItemById: builder.mutation<
+      FullCatalogItem,
+      { id: string; updateData: Partial<CreateCatalogItemDto> }
+    >({
       query: ({ id, updateData }) => ({
         url: `/catalog/${id}`,
         method: 'PUT',
@@ -68,6 +100,7 @@ export const catalogApi = createApi({
     }),
   }),
 });
+
 
 export const {
   useGetAllItemsForPreviewQuery,

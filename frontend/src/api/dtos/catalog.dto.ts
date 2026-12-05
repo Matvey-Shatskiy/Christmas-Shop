@@ -5,6 +5,7 @@ export interface FullCatalogItem {
   description: string;
   imageUrl?: string | null;
   leftInStock: number;
+  category: string;
 }
 
 export interface PreviewCatalogItem {
@@ -12,6 +13,15 @@ export interface PreviewCatalogItem {
   title: string;
   cost: number;
   imageUrl?: string | null;
+  leftInStock: number;
+  category: string;
+}
+
+export interface PreviewCatalogItemPaginated {
+  items: PreviewCatalogItem[];
+  totalItems: number;
+  totalPages: number;
+  currentPage: number;
 }
 
 export interface CreateCatalogItemDto {

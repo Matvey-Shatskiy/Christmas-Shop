@@ -7,6 +7,7 @@ export interface CatalogProduct {
   title: string;
   cost: number | string;
   imageUrl?: string | null;
+  leftInStock: number;
 }
 
 @Injectable()
@@ -14,7 +15,7 @@ export class CatalogLookupService {
   constructor(
     @Inject('CATALOG_SERVICE')
     private readonly catalogClient: ClientProxy,
-  ) {}
+  ) { }
 
   async findByIds(ids: string[]): Promise<CatalogProduct[]> {
     if (ids.length === 0) {
@@ -53,5 +54,13 @@ export class CatalogLookupService {
     }
 
     return productsById;
+  }
+
+  async updateQuantities(
+    items: Array<{ item_id: string; quantity: number }>,
+  ): Promise<void> {
+    await firstValueFrom(
+      this.catalogClient.send('catalog.update_quantity_by_id', { items }),
+    );
   }
 }

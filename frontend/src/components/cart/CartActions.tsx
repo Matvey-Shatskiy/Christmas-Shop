@@ -57,6 +57,7 @@ export default function CartActions({
                         Clear Cart
                     </Button>
                     <Button
+                        variant="contained"
                         fullWidth={false}
                         disabled={
                             isLoading ||

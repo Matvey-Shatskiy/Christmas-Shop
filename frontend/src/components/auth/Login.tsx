@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link as RouterLink } from 'react-router-dom';
-import { Alert, Box, Link, Paper, Stack, Typography } from '@mui/material';
+import { Alert, Box, Link, Paper, Typography } from '@mui/material';
 import { useLoginUserMutation } from '../../api/user.api';
 import Input from '../ui/Input';
 import Button from '../ui/Button';
@@ -34,7 +34,7 @@ export default function Login() {
 
         try {
             await loginUser({ email, password }).unwrap();
-            navigate('/profile');
+            navigate('/main');
         } catch (err: any) {
             setErrorMessage(getErrorMessage(err));
         }

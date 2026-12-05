@@ -1,8 +1,35 @@
-import { Controller, Get, Post, Put, Body, Param, Inject } from '@nestjs/common';
+import {
+  BadRequestException,
+  Controller,
+  Get,
+  Post,
+  Put,
+  Body,
+  Param,
+  Query,
+  Inject,
+} from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
 import { ApiBody, ApiOperation, ApiParam, ApiTags } from '@nestjs/swagger';
 import { CatalogItemsByIdsDto } from './dto/catalog-items-by-ids.dto';
+
+function parseOptionalNumber(
+  value: string | undefined,
+  name: string,
+): number | undefined {
+  if (value === undefined || value.trim() === '') {
+    return undefined;
+  }
+
+  const parsedValue = Number(value);
+
+  if (!Number.isFinite(parsedValue)) {
+    throw new BadRequestException(`${name} must be a number`);
+  }
+
+  return parsedValue;
+}
 
 @ApiTags('Catalog')
 @Controller('catalog')
@@ -13,9 +40,27 @@ export class CatalogController {
 
   @Get()
   @ApiOperation({ summary: 'Get catalog items for previews' })
-  async GetAllCatalogItemsForPreview() {
-    return await firstValueFrom(
-      this.catalogClient.send('catalog.get_all_catalog_items_for_preview', {}),
+  async getAllCatalogItemsForPreview(
+    @Query('page') page = '1',
+    @Query('limit') limit = '30',
+    @Query('search') search?: string,
+    @Query('isHot') isHot?: string,
+    @Query('minPrice') minPrice?: string,
+    @Query('maxPrice') maxPrice?: string,
+    @Query('sortBy') sortBy?: string,
+    @Query('category') category?: string | string[],
+  ) {
+    return firstValueFrom(
+      this.catalogClient.send('catalog.get_all_catalog_items_for_preview', {
+        page: Number(page),
+        limit: Number(limit),
+        search: search?.trim() || undefined,
+        isHot: isHot.trim(),
+        minPrice: parseOptionalNumber(minPrice, 'minPrice'),
+        maxPrice: parseOptionalNumber(maxPrice, 'maxPrice'),
+        sortBy,
+        category: category?.length ? category : undefined,
+      }),
     );
   }
 

@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Param, Query, Inject, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, Query, Inject, UseGuards, Req } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
 import { JwtAuthGuard } from '../../../../libs/common/jwt/guards/jwt-auth.guard';
@@ -9,7 +9,13 @@ import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam, ApiQuery, ApiTags } fro
 export class UsersController {
   constructor(
     @Inject('USER_SERVICE') private readonly userClient: ClientProxy,
-  ) {}
+  ) { }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('verify')
+  verifyToken(@Req() request: { user: { sub?: string; id?: string } }) {
+    return { valid: true, user: request.user };
+  }
 
   @Get()
   @ApiOperation({ summary: 'Get users filtered by email or name' })

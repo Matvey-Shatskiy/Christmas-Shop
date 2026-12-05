@@ -14,13 +14,13 @@ export class JwtAuthGuard implements CanActivate {
     const authHeader = request.headers.authorization;
 
     if (!authHeader) {
-      throw new UnauthorizedException('Токен авторизации отсутствует');
+      throw new UnauthorizedException('Authorization token is missing');
     }
 
     const [type, token] = authHeader.split(' ');
 
     if (type !== 'Bearer' || !token) {
-      throw new UnauthorizedException('Неверный формат токена (ожидается Bearer <token>)');
+      throw new UnauthorizedException('Invalid token format (expected Bearer <token>)');
     }
 
     try {
@@ -35,7 +35,7 @@ export class JwtAuthGuard implements CanActivate {
       if (e instanceof UnauthorizedException) {
         throw e;
       }
-      throw new UnauthorizedException('Недействительный или просроченный токен');
+      throw new UnauthorizedException('Invalid or expired token');
     }
 
     return true;

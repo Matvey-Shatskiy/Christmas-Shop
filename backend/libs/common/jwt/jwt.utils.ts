@@ -13,7 +13,7 @@ export class JwtUtils {
         name: payload.name,
       },
       SECRET_KEY,
-      { expiresIn: '1h' },
+      { expiresIn: '20s' },
     );
   }
 

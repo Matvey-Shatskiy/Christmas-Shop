@@ -1,33 +1,58 @@
-import { TextField } from '@mui/material';
+import { Box } from '@mui/material';
+import Button from './Button';
 
 interface QuantitySelectorProps {
   value: number;
+  width?: string | number;
   onChange: (quantity: number) => void;
-  label?: string;
+  min?: number;
+  max?: number;
   disabled?: boolean;
 }
 
 export default function QuantitySelector({
   value,
   onChange,
-  label = 'Quantity',
+  min = 1,
+  max = 100,
   disabled = false,
+  width,
 }: QuantitySelectorProps) {
+
+
   return (
-    <TextField
-      type="number"
-      label={label}
-      size="small"
-      value={value}
-      disabled={disabled}
-      onChange={(event) => {
-        const quantity = Number(event.target.value);
-        if (Number.isInteger(quantity) && quantity > 0) {
-          onChange(quantity);
-        }
+    <Box
+      sx={{
+        height: '40.5px',
+        width: `${width}` || '114.6px',
+        bgcolor: 'primary.main',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        borderRadius: '14px',
       }}
-      slotProps={{ htmlInput: { min: 1, step: 1 } }}
-      sx={{ width: 110 }}
-    />
+    >
+      <Button
+        type="button"
+        variant="text"
+        disabled={disabled || value <= min }
+        onClick={() => onChange(value - 1)}
+        sx={{ color: '#fff', minWidth: 30, p: 0 }}
+      >
+        −
+      </Button>
+
+      <Box sx={{ color: '#fff' }}>{value}</Box>
+
+      <Button
+        type="button"
+        variant="text"
+        disabled={disabled || value >= max}
+        onClick={() => onChange(value + 1)}
+        sx={{ color: '#fff', minWidth: 30, p: 0 }}
+      >
+        +
+      </Button>
+    </Box>
   );
 }

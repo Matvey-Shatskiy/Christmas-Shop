@@ -5,10 +5,32 @@ import { Catalog } from './catalog/catalog.entity';
 
 @Controller()
 export class CatalogController {
-  constructor(private readonly catalogService: CatalogService) { }
+  constructor(
+    private readonly catalogService: CatalogService
+  ) { }
   @MessagePattern('catalog.get_all_catalog_items_for_preview')
-  async handleGetAllCatalogItemsForPreview() {
-    return this.catalogService.getAllCatalogItemsForPreview();
+  async handleGetAllCatalogItemsForPreview(
+    @Payload() data: {
+      page?: number;
+      limit?: number;
+      search?: string;
+      isHot?: string;
+      minPrice?: number;
+      maxPrice?: number;
+      sortBy?: string;
+      category?: string[];
+    }
+  ) {
+    return this.catalogService.getAllCatalogItemsForPreview(
+      data?.page,
+      data?.limit,
+      data?.search,
+      data?.isHot,
+      data?.minPrice,
+      data?.maxPrice,
+      data?.sortBy,
+      data?.category
+    );
   }
 
   @MessagePattern('catalog.get_catalog_item_for_preview_by_id')
@@ -34,5 +56,13 @@ export class CatalogController {
   @MessagePattern('catalog.update_catalog_item_by_id')
   async handleUpdateCatalogItemById(@Payload() data: { id: string; updateData: Partial<Catalog> }) {
     return this.catalogService.updateCatalogItemById(data.id, data.updateData);
+  }
+
+  @MessagePattern('catalog.update_quantity_by_id')
+  async handleUpdateQuantityById(@Payload() data: {
+    items: Array<{ item_id: string; quantity: number }>;
+  },
+  ) {
+    return this.catalogService.updateQuantities(data.items);
   }
 }

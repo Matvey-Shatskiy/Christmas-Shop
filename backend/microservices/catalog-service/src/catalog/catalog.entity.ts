@@ -22,4 +22,7 @@ export class Catalog {
 
   @Column({ type: 'int' })
   leftInStock: number;
+
+  @Column({ type: 'varchar'})
+  category: string;
 }

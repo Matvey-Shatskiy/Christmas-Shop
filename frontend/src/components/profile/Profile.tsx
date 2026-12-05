@@ -1,7 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Avatar,
   Box,
   CircularProgress,
   Divider,
@@ -11,8 +10,9 @@ import {
 import { useGetUserByIdQuery, useLogoutUserMutation } from '../../api/user.api';
 import { useGetAllOrdersByUserIdQuery } from '../../api/order.api';
 import { IOrder } from '../../api/dtos';
-import Button from '../ui/Button';
 import '../../index.css';
+import UserProfile from './UserProfile';
+import OrderHistoryCard from './OrderHistoryCard';
 
 export default function Profile() {
   const navigate = useNavigate();
@@ -34,7 +34,7 @@ export default function Profile() {
       }
     } finally {
       localStorage.removeItem('token');
-      
+
       localStorage.removeItem('userId');
       navigate('/login');
     }
@@ -57,47 +57,11 @@ export default function Profile() {
         gap: 4,
         flexDirection: { xs: 'column', md: 'row' }
       }}>
-        <Paper
-          component="aside"
-          elevation={3}
-          sx={{
-            width: { xs: '100%', md: 320 },
-            flexShrink: 0,
-            p: 3.5,
-            borderRadius: '20px',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: 2,
-          }}
-        >
-          <Avatar
-            src="/images/avatar-placeholder.png"
-            alt={user?.name || 'Guest User'}
-            sx={{ width: 112, height: 112, bgcolor: 'primary.main' }}
-          />
-
-          {isUserLoading ? (
-            <Box sx={{ direction: "row", alignItems: "center", gap: 1 }}>
-              <CircularProgress size={18} />
-              <Typography>Loading profile...</Typography>
-            </Box>
-          ) : (
-            <Box sx={{ width: "100%", textAlign: "center", gap: 0.75 }}>
-              <Typography variant="h6" sx={{ fontWeight: 700 }}>{user?.name || 'Guest User'}</Typography>
-              <Typography color="text.secondary" sx={{ wordBreak: 'break-word' }}>{user?.email || 'no-email@example.com'}</Typography>
-            </Box>
-          )}
-
-          <Button
-            type="button"
-            onClick={handleLogout}
-            disabled={isLoggingOut}
-            className="ui-btn"
-          >
-            {isLoggingOut ? 'Logging out...' : 'Log Out'}
-          </Button>
-        </Paper>
+        <UserProfile
+          user={user}
+          isUserLoading={isUserLoading}
+          handleLogout={handleLogout}
+          isLoggingOut={isLoggingOut} />
 
         <Paper
           component="section"
@@ -114,37 +78,13 @@ export default function Profile() {
           ) : orders.length === 0 ? (
             <Typography color="text.secondary">No orders yet.</Typography>
           ) : (
-            <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              {orders.map((order) => (
-                <Paper key={order.id} variant="outlined" sx={{ p: 2.25, borderRadius: '16px', bgcolor: 'white' }}>
-                  <Box sx={{ direction: "row", justifyContent: "space-between", gap: 1.5, fontWeight: 600 }}>
-                    <Typography sx={{ fontWeight: 600 }}>Order #{order.orderIndex}</Typography>
-                    <Typography color="text.secondary">{new Date(order.created_at).toLocaleDateString()}</Typography>
-                  </Box>
-
-                  <Divider sx={{ my: 1.25 }} />
-                  <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, gap: 0.75 }}>
-                    {order.items.map((item) => (
-                      <Box component="li" key={item.item_id} sx={{ direction: "row", justifyContent: "space-between", gap: 1.5 }}>
-                        <Typography>{item.title}</Typography>
-                        <Typography>
-                          {item.quantity} × {item.price} $
-                        </Typography>
-                      </Box>
-                    ))}
-                  </Box>
-
-                  <Divider sx={{ my: 1.25 }} />
-                  <Box sx={{ direction: "row", justifyContent: "space-between", alignItems: "center" }}>
-                    <Typography sx={{ fontWeight: 700 }}>Total:</Typography>
-                    <Typography variant="h6" color="primary" sx={{ fontWeight: 700 }}>{getOrderTotal(order)} $</Typography>
-                  </Box>
-                </Paper>
-              ))}
-            </Box>
+            <OrderHistoryCard
+              orders={orders}
+              item={orders[0]?.items[0]} 
+              getOrderTotal={getOrderTotal} />
           )}
         </Paper>
       </Box>
-    </Box>
+    </Box >
   );
 }

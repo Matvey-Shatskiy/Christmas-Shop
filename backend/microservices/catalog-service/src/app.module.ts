@@ -18,7 +18,7 @@ dotenv.config({ path: path.resolve(process.cwd(), 'microservices/catalog-service
       password: String(process.env.DB_PASSWORD || ''),
       database: process.env.DB_NAME || 'catalog_service',
       entities: [Catalog],    
-      synchronize: true,   
+      synchronize: false,   
     }),
     CatalogModule,
   ],

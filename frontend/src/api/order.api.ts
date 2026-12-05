@@ -1,8 +1,11 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { IOrder } from './dtos';
 import { CreateOrderRequestDto } from './dtos/create-order-request.dto';
+import { catalogApi } from './catalog.api';
 
 const REACT_APP_API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:3000';
+
+
 
 export const orderApi = createApi({
     reducerPath: 'orderApi',
@@ -25,13 +28,16 @@ export const orderApi = createApi({
                 body: orderRequest,
             }),
             invalidatesTags: ['Order'],
+            async onQueryStarted(_, { dispatch, queryFulfilled }) {
+                await queryFulfilled;
+                dispatch(catalogApi.util.invalidateTags(['Catalog']));
+            },
         }),
 
         getAllOrdersByUserId: builder.query<IOrder[], string>({
             query: (id) => `/orders/${id}`,
             providesTags: ['Order'],
         }),
-
     }),
 });
 

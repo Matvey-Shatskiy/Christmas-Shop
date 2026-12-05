@@ -23,6 +23,9 @@ export class OrderService {
         this.validateOrder(orderData);
         const productIds = orderData.items.map((item) => item.item_id);
         const productsById = await this.catalogLookup.requireByIds(productIds);
+        const updatedQuantities = await this.catalogLookup.updateQuantities([
+            { item_id: productIds[0], quantity: productsById.get(productIds[0].toLowerCase()).leftInStock - orderData.items[0].quantity }
+        ]);
         const order = this.orderRepository.create({
             user_id: orderData.user_id,
             items: orderData.items.map((item) => {

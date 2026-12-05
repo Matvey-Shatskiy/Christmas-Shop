@@ -9,7 +9,6 @@ export const userApi = createApi({
     prepareHeaders: (headers, { endpoint }) => {
       const protectedEndpoints = [
         'getUserById',
-        'getAllUsersWithFilter',
         'logoutUser',
       ];
 
@@ -29,20 +28,6 @@ export const userApi = createApi({
     getUserById: builder.query<any, string>({
       query: (id) => `/users/${id}`,
       providesTags: ['User'],
-    }),
-
-    getAllUsersWithFilter: builder.query<any, { name?: string, email?: string }>({
-      query: (filter) => {
-        const { name, email } = filter;
-        const params = new URLSearchParams();
-        if (name) {
-          params.set('name', name);
-        }
-        if (email) {
-          params.set('email', email);
-        }
-        return `/users?${params.toString()}`;
-      }
     }),
 
     registerUser: builder.mutation<any, { name: string; email: string; password: string }>({
@@ -106,7 +91,6 @@ export const userApi = createApi({
 export const {
   useGetUserByIdQuery,
   useLazyGetUserByIdQuery,
-  useGetAllUsersWithFilterQuery,
   useRegisterUserMutation,
   useLoginUserMutation,
   useLogoutUserMutation,

@@ -19,7 +19,6 @@ export const cartApi = createApi({
   tagTypes: ['Cart'],
   endpoints: (builder) => ({
     getCart: builder.query<CartItemDto[], string>({
-      // The argument scopes the client cache; the server derives ownership from the JWT.
       query: () => '/cart',
       transformResponse: (items: CartItemDto[]) =>
         items.map((item) => ({

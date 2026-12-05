@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+    Box,
     Card,
     CardActionArea,
     CardActions,
@@ -10,10 +11,14 @@ import {
 import Button from '../ui/Button';
 import QuantitySelector from '../ui/QuantitySelector';
 import { PreviewCatalogItem } from '../../api/dtos/catalog.dto';
+import LeftInStockLabel from '../ui/LeftInStockLabel';
+import CategoryChips from '../ui/CategoryChips';
 
 export interface CatalogItemProps {
     item: PreviewCatalogItem;
     isInCart: boolean;
+    quantity: number;
+    updateQuantity: (productId: string, quantity: number) => void;
     onAddToCart: (item: PreviewCatalogItem, quantity: number) => void;
     onOpen: (item: PreviewCatalogItem) => void;
 }
@@ -21,10 +26,11 @@ export interface CatalogItemProps {
 export default function CatalogItem({
     item,
     isInCart,
+    quantity,
+    updateQuantity,
     onAddToCart,
     onOpen,
 }: CatalogItemProps) {
-    const [quantity, setQuantity] = useState(1);
     const imageUrl = item.imageUrl || '/images/gift-for-work.png';
 
     return (
@@ -34,6 +40,9 @@ export default function CatalogItem({
                 sx={{ flex: 1, display: 'flex', alignItems: 'stretch', flexDirection: 'column' }}
                 aria-label={`Open ${item.title}`}
             >
+                <Box sx={{ position: 'absolute', top: 8, left: 8, zIndex: 5 }}>
+                    <CategoryChips label={item.category}  />
+                </Box>
                 <CardMedia
                     component="img"
                     image={imageUrl}
@@ -53,37 +62,45 @@ export default function CatalogItem({
             </CardActionArea>
 
             <CardActions sx={{ px: 2, pb: 2, pt: 0, justifyContent: 'space-between' }}>
-                <Typography
-                    variant="h6"
-                    sx={{ fontWeight: 700, color: 'text.primary' }}
-                >
-                    {Number(item.cost).toFixed(2)} $
-                </Typography>
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+                    <Typography
+                        variant="h6"
+                        sx={{ fontWeight: 700, color: 'text.primary' }}
+                    >
+                        {Number(item.cost).toFixed(2)} $
+                    </Typography>
+                    <LeftInStockLabel count={item.leftInStock} />
+                </Box>
+                {isInCart ? (
+                    <QuantitySelector
+                        value={quantity}
+                        min={0}
+                        max = {item.leftInStock}
+                        width={'114.6px'}
+                        onChange={(nextQuantity) => {
+                            if (nextQuantity === 0) {
+                                updateQuantity(item.id, 0);
+                            }
+                            else {
+                                updateQuantity(item.id, nextQuantity);
+                            }
+                        }}
+                    />
+                ) : (
+                    <Button
+                        type="button"
+                        disabled={item.leftInStock === 0}
+                        onClick={() => {
+                            if (!isInCart) {
+                                onAddToCart(item, 1);
+                            }
+                        }}
+                        fullWidth={false}
+                        sx={{ px: 2, py: 1, fontSize: 14 }}
+                    >
+                        Add to Cart
 
-                <QuantitySelector
-                    value={quantity}
-                    onChange={setQuantity}
-                    disabled={isInCart}
-                />
-
-                <Button
-                    type="button"
-                    onClick={() => {
-                        if (!isInCart) {
-                            onAddToCart(item, quantity);
-                        }
-                    }}
-                    disabled={isInCart}
-                    fullWidth={false}
-                    sx={{ px: 2, py: 1, fontSize: 14 }}
-                    aria-label={
-                        isInCart
-                            ? `${item.title} is already in cart`
-                            : `Add ${item.title} to cart`
-                    }
-                >
-                    {isInCart ? 'In Cart' : 'Add to Cart'}
-                </Button>
+                    </Button>)}
             </CardActions>
         </Card>
     );

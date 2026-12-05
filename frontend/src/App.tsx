@@ -19,9 +19,8 @@ export default function App() {
         minHeight: '100vh',
         bgcolor: 'primary.main',
         backgroundImage: isAuthPage ? 'url(/images/bg-forest_1.png)' : 'url(/images/bg-snow.png)',
-        backgroundRepeat: 'no-repeat',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundRepeat: 'repeat',
+        backgroundSize: isAuthPage ? 'cover' : '',
         pt: 9,
       }}
     >

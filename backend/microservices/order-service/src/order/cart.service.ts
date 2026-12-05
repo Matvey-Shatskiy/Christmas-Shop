@@ -38,6 +38,7 @@ export class CartService {
               title: product.title,
               cost: Number(product.cost),
               imageUrl: product.imageUrl ?? null,
+              leftInStock: product.leftInStock ?? null,
             }
           : null,
       };

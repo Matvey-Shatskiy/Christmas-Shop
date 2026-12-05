@@ -15,6 +15,7 @@ export const theme = createTheme({
     text: {
       primary: '#181C29',
       secondary: '#555C70',
+      disabled: '#FFFFFF',
     },
   },
   typography: {
@@ -46,13 +47,18 @@ export const theme = createTheme({
           fontWeight: 600,
           boxShadow: 'none',
         },
-        containedPrimary: {
-          '&:hover': {
-            boxShadow: 'none',
-            backgroundColor: '#D93636',
+      },
+      variants: [
+        {
+          props: { variant: 'contained', color: 'primary' },
+          style: {
+            '&:hover': {
+              boxShadow: 'none',
+              backgroundColor: '#D93636',
+            },
           },
         },
-      },
+      ],
     },
     MuiTextField: {
       styleOverrides: {

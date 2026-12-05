@@ -52,8 +52,14 @@ export function useCart(userId: string | null) {
   const addItem = (productId: string, quantity: number) =>
     runMutation(() => addCartItem({ productId, quantity }).unwrap());
 
-  const updateQuantity = (productId: string, quantity: number) =>
-    runMutation(() => updateCartItem({ productId, quantity }).unwrap());
+  const updateQuantity = (productId: string, quantity: number) => {
+    if (quantity == 0) {
+      runMutation(() => removeCartItem(productId).unwrap());
+    }
+    else {
+      runMutation(() => updateCartItem({ productId, quantity }).unwrap());
+    }
+  }
 
   const removeItem = (productId: string) =>
     runMutation(() => removeCartItem(productId).unwrap());
