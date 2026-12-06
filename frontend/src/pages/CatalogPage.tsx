@@ -4,17 +4,21 @@ import {
   Box,
   CircularProgress,
   Typography,
-  Button,
 } from '@mui/material';
-import { useGetAllItemsForPreviewQuery } from '../api/catalog.api';
-import { PreviewCatalogItem } from '../api/dtos';
+import { useGetAllItemsQuery } from '../api/catalog.api';
+import { CatalogItemDto } from '../api/dtos';
 import { useCart } from '../hooks/useCart';
 import CatalogItem from '../components/catalog/CatalogItem';
 import CatalogItemModal from '../components/catalog/CatalogItemModal';
 import CatalogFilter, { CatalogFilterValues } from '../components/catalog/CatalogFilter';
-import EmptyStateCatalogPage from '../components/ui/EmptyStateCatalogPage';
+import EmptyStateCatalogPage from '../components/catalog/EmptyStateCatalogPage';
+import CatalogToTopButton from '../components/catalog/CatalogToTopButton';
+import CatalogLoadButton from '../components/catalog/CatalogLoadButton';
 
 export default function CatalogPage() {
+  const PAGE_SIZE = 30;
+  const token = localStorage.getItem('token');
+  const userId = token ? localStorage.getItem('userId') : null;
   const [filters, setFilters] = useState<CatalogFilterValues>({
     isHot: false,
     search: '',
@@ -23,26 +27,32 @@ export default function CatalogPage() {
     sortBy: 'default',
     category: [],
   });
-  const PAGE_SIZE = 30;
   const [page, setPage] = useState(1);
-  const [loadedItems, setLoadedItems] = useState<PreviewCatalogItem[]>([]);
+  const [loadedItems, setLoadedItems] = useState<CatalogItemDto[]>([]);
   const {
     currentData: pageData,
     isLoading,
     isError,
-  } = useGetAllItemsForPreviewQuery({
+  } = useGetAllItemsQuery({
     page,
     limit: PAGE_SIZE,
-    isHot: filters.isHot  || false,
+    isHot: filters.isHot || false,
     search: filters.search || '',
     minPrice: filters.minPrice || 0,
-    maxPrice: filters.maxPrice || 100,
+    maxPrice: filters.maxPrice || 2000,
     sortBy: filters.sortBy || 'default',
     category: filters.category.length > 0 ? filters.category : undefined,
   });
-  const token = localStorage.getItem('token');
-  const userId = token ? localStorage.getItem('userId') : null;
-  const [selectedItem, setSelectedItem] = useState<PreviewCatalogItem | null>(null);
+  const [selectedItem, setSelectedItem] = useState<CatalogItemDto | null>(null);
+
+  const {
+    items: cartItems,
+    addItem,
+    updateQuantity,
+    isInCart,
+    isMutating,
+    mutationError,
+  } = useCart(userId);
 
   useEffect(() => {
     if (!pageData) return;
@@ -57,8 +67,6 @@ export default function CatalogPage() {
         (item) => !existingIds.has(item.id),
       );
 
-      console.log('newItems:', newItems);
-
       return [...currentItems, ...newItems];
     });
   }, [pageData, page]);
@@ -66,15 +74,6 @@ export default function CatalogPage() {
   useEffect(() => {
     setPage(1);
   }, [filters]);
-
-  const {
-    items: cartItems,
-    addItem,
-    updateQuantity,
-    isInCart,
-    isMutating,
-    mutationError,
-  } = useCart(userId);
 
   const selectedCartLine = selectedItem
     ? cartItems.find((line) => line.productId === selectedItem.id)
@@ -130,7 +129,10 @@ export default function CatalogPage() {
         </Alert>
       )}
       <Box sx={{ display: 'flex', flexDirection: 'row' }}>
-        <CatalogFilter value={filters} onChange={setFilters} />
+        <CatalogFilter
+          value={filters}
+          onChange={setFilters}
+        />
         <Box sx={{ maxWidth: '100%', display: 'flex', flexDirection: 'column' }}>
           <Box
             sx={{
@@ -186,52 +188,20 @@ export default function CatalogPage() {
             }}
           >
             {isEmpty ? null : (
-              <Button
-                variant="contained"
-                disabled={
-                  isLoading ||
-                  (!isError &&
-                    (!pageData || pageData.currentPage >= pageData.totalPages))
-                }
-                onClick={() => {
-                  setPage((currentPage) => currentPage + 1);
-                }}
-                sx={{
-                  color: '#ff4646',
-                  backgroundColor: '#ffffff',
-                  '&:hover': { backgroundColor: '#f0f0f0' },
-                  borderRadius: 2,
-                  padding: '10px 20px',
-                  marginBottom: 4,
-                }}
-              >
-                {isLoading ? 'Loading...' : isError ? 'Retry loading' : 'Load More'}
-              </Button>
+              <CatalogLoadButton
+                isLoading={isLoading}
+                isError={isError}
+                pageData={pageData}
+                currentPage={page}
+                onClick={setPage}
+              />
             )
             }
           </Box>
         </Box>
 
         {isEmpty ? null : (
-          <Button
-            variant="contained"
-            sx={{
-              color: '#ff4646',
-              backgroundColor: '#ffffff',
-              '&:hover': {
-                backgroundColor: '#f0f0f0',
-              },
-              borderRadius: 2,
-              padding: '10px 20px',
-              position: 'fixed',
-              bottom: 10,
-              right: 10,
-              zIndex: 6,
-            }}
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          >
-            To top
-          </Button>
+          <CatalogToTopButton />
         )}
 
         <CatalogItemModal

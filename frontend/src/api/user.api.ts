@@ -9,6 +9,7 @@ export const userApi = createApi({
     prepareHeaders: (headers, { endpoint }) => {
       const protectedEndpoints = [
         'getUserById',
+        'verifyUser',
         'logoutUser',
       ];
 
@@ -30,6 +31,14 @@ export const userApi = createApi({
       providesTags: ['User'],
     }),
 
+    verifyUser: builder.query<
+      { valid: boolean; user: { sub?: string; id?: string } },
+      void
+    >({
+      query: () => '/users/verify',
+      providesTags: ['User'],
+    }),
+
     registerUser: builder.mutation<any, { name: string; email: string; password: string }>({
       query: (credentials) => ({
         url: '/users/register',
@@ -42,8 +51,8 @@ export const userApi = createApi({
           if (data?.id) {
             localStorage.setItem('userId', data.id);
           }
-        } catch {
-          // Ошибка регистрации обрабатывается в форме Register.
+        } catch (error) {
+          console.error('Registration failed:', error);
         }
       },
     }),
@@ -63,7 +72,8 @@ export const userApi = createApi({
           if (data?.id) {
             localStorage.setItem('userId', data.id);
           }
-        } catch {
+        } catch (error) {
+          console.error('Login failed:', error);
         }
       },
     }),
@@ -77,9 +87,9 @@ export const userApi = createApi({
       async onQueryStarted(_, { queryFulfilled }) {
         try {
           await queryFulfilled;
-          localStorage.removeItem('token');
-          localStorage.removeItem('userId');
-        } catch {
+        } catch (error) {
+          console.error('Logout failed:', error);
+        } finally {
           localStorage.removeItem('token');
           localStorage.removeItem('userId');
         }
@@ -89,6 +99,7 @@ export const userApi = createApi({
 });
 
 export const {
+  useVerifyUserQuery,
   useGetUserByIdQuery,
   useLazyGetUserByIdQuery,
   useRegisterUserMutation,

@@ -1,4 +1,4 @@
-export interface FullCatalogItem {
+export interface CatalogItemDto {
   id: string;
   title: string;
   cost: number;
@@ -8,17 +8,8 @@ export interface FullCatalogItem {
   category: string;
 }
 
-export interface PreviewCatalogItem {
-  id: string;
-  title: string;
-  cost: number;
-  imageUrl?: string | null;
-  leftInStock: number;
-  category: string;
-}
-
-export interface PreviewCatalogItemPaginated {
-  items: PreviewCatalogItem[];
+export interface CatalogItemPaginated {
+  items: CatalogItemDto[];
   totalItems: number;
   totalPages: number;
   currentPage: number;

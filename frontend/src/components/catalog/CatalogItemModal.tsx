@@ -9,26 +9,26 @@ import {
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import CloseIcon from '@mui/icons-material/Close';
-import { useGetFullItemByIdQuery } from '../../api/catalog.api';
-import { PreviewCatalogItem } from '../../api/dtos';
+import { useGetItemByIdQuery } from '../../api/catalog.api';
+import { CatalogItemDto } from '../../api/dtos';
 import Button from '../ui/Button';
 import QuantitySelector from '../ui/QuantitySelector';
 import LeftInStockLabel from '../ui/LeftInStockLabel';
 
 type CatalogItemModalProps = {
-    item: PreviewCatalogItem | null;
+    item: CatalogItemDto | null;
     isOpen: boolean;
     onClose: () => void;
     isInCart: (id: string) => boolean;
     isMutating: boolean;
     quantity: number;
     updateQuantity: (productId: string, quantity: number) => void;
-    onAddToCart: (item: PreviewCatalogItem, quantity: number) => void;
+    onAddToCart: (item: CatalogItemDto, quantity: number) => void;
 };
 
 export default function CatalogItemModal(props: CatalogItemModalProps) {
     const { item, isOpen, onClose, isInCart, quantity, updateQuantity, onAddToCart } = props;
-    const { data: fullItem } = useGetFullItemByIdQuery(item?.id || '', { skip: !item });
+    const { data: fullItem } = useGetItemByIdQuery(item?.id || '', { skip: !item });
     const navigate = useNavigate();
 
     if (!item) {

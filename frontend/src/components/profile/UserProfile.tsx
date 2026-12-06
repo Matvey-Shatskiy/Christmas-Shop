@@ -11,13 +11,18 @@ import '../../index.css';
 import { IUser } from '@/api/dtos/user.dto';
 
 interface UserProfileProps {
-  user: IUser | undefined;
-  isUserLoading: boolean;
-  handleLogout: () => void | Promise<void>;
-  isLoggingOut: boolean;
+    user: IUser | undefined;
+    isUserLoading: boolean;
+    handleLogout: () => void | Promise<void>;
+    isLoggingOut: boolean;
 }
 
-export default function UserProfile({ user, isUserLoading, handleLogout, isLoggingOut }: UserProfileProps) {
+export default function UserProfile({
+    user,
+    isUserLoading,
+    handleLogout,
+    isLoggingOut
+}: UserProfileProps) {
     return (
         <Paper
             component="aside"
@@ -46,8 +51,18 @@ export default function UserProfile({ user, isUserLoading, handleLogout, isLoggi
                 </Box>
             ) : (
                 <Box sx={{ width: "100%", textAlign: "center", gap: 0.75 }}>
-                    <Typography variant="h6" sx={{ fontWeight: 700 }}>{user?.name || 'Guest User'}</Typography>
-                    <Typography color="text.secondary" sx={{ wordBreak: 'break-word' }}>{user?.email || 'no-email@example.com'}</Typography>
+                    <Typography
+                        variant="h6"
+                        sx={{ fontWeight: 700 }}>
+                        {user?.name || 'Guest User'}
+                    </Typography>
+                    <Typography
+                        color="text.secondary"
+                        sx={{
+                            wordBreak: 'break-word'
+                        }}>
+                        {user?.email || 'no-email@example.com'}
+                    </Typography>
                 </Box>
             )}
 

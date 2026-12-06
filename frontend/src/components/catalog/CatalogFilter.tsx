@@ -1,6 +1,5 @@
 import { Box, Checkbox, MenuItem, TextField, Typography } from '@mui/material';
 import CategoryChips from '../ui/CategoryChips';
-import { useState } from 'react';
 
 export type CatalogSortOption =
     | 'default'
@@ -43,7 +42,13 @@ export default function CatalogFilter({
         onChange({ ...value, ...changes });
     };
 
-    const categoryOptions = ['Electronics', 'Office Supplies', 'Home & Kitchen', 'Sports & Outdoors', 'Books & Study Materials'];
+    const categoryOptions = [
+        'Electronics',
+        'Office Supplies',
+        'Home & Kitchen',
+        'Sports & Outdoors',
+        'Books & Study Materials'
+    ];
 
     const handlePriceChange = (
         field: 'minPrice' | 'maxPrice',

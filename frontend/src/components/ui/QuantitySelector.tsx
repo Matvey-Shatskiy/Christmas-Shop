@@ -16,7 +16,7 @@ export default function QuantitySelector({
   min = 1,
   max = 100,
   disabled = false,
-  width,
+  width = '114px',
 }: QuantitySelectorProps) {
 
 
@@ -24,7 +24,7 @@ export default function QuantitySelector({
     <Box
       sx={{
         height: '40.5px',
-        width: `${width}` || '114.6px',
+        width: width,
         bgcolor: 'primary.main',
         display: 'flex',
         alignItems: 'center',
@@ -35,7 +35,7 @@ export default function QuantitySelector({
       <Button
         type="button"
         variant="text"
-        disabled={disabled || value <= min }
+        disabled={disabled || value <= min}
         onClick={() => onChange(value - 1)}
         sx={{ color: '#fff', minWidth: 30, p: 0 }}
       >

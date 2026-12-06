@@ -3,16 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import {
   Box,
   CircularProgress,
-  Divider,
   Paper,
   Typography,
 } from '@mui/material';
-import { useGetUserByIdQuery, useLogoutUserMutation } from '../../api/user.api';
-import { useGetAllOrdersByUserIdQuery } from '../../api/order.api';
-import { IOrder } from '../../api/dtos';
-import '../../index.css';
-import UserProfile from './UserProfile';
-import OrderHistoryCard from './OrderHistoryCard';
+import { useGetUserByIdQuery, useLogoutUserMutation } from '../api/user.api';
+import { useGetAllOrdersByUserIdQuery } from '../api/order.api';
+import { IOrder } from '../api/dtos';
+import '../index.css';
+import UserProfile from '../components/profile/UserProfile';
+import OrderHistoryCard from '../components/profile/OrderHistoryCard';
 
 export default function Profile() {
   const navigate = useNavigate();

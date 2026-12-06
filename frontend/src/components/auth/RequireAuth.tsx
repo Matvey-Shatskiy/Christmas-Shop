@@ -1,58 +1,39 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Alert, Box, CircularProgress } from '@mui/material';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { useVerifyUserQuery } from '../../api/user.api';
 
-type AuthStatus = 'checking' | 'authenticated' | 'unauthenticated' | 'error';
+function isUnauthorizedError(error: unknown): boolean {
+    return (
+        typeof error === 'object' &&
+        error !== null &&
+        'status' in error &&
+        error.status === 401
+    );
+}
 
 export default function RequireAuth() {
     const location = useLocation();
-    const [status, setStatus] = useState<AuthStatus>('checking');
+    const token = localStorage.getItem('token');
+
+    const { isLoading, isError, error } = useVerifyUserQuery(undefined, {
+        skip: !token,
+    });
+
+    const unauthorized = isError && isUnauthorizedError(error);
 
     useEffect(() => {
-        const token = localStorage.getItem('token');
-
-        if (!token) {
-            setStatus('unauthenticated');
-            return;
+        if (unauthorized) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('userId');
         }
+    }, [unauthorized]);
 
-        const controller = new AbortController();
+    if (!token || unauthorized) {
+        return <Navigate to="/login" replace state={{ from: location }} />;
+    }
 
-        async function verifyToken() {
-            try {
-                const response = await fetch('http://localhost:3000/users/verify', {
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                    },
-                    signal: controller.signal,
-                });
-
-                if (response.status === 401) {
-                    localStorage.removeItem('token');
-                    localStorage.removeItem('userId');
-                    setStatus('unauthenticated');
-                    return;
-                }
-
-                if (!response.ok) {
-                    setStatus('error');
-                    return;
-                }
-
-                setStatus('authenticated');
-            } catch {
-                if (!controller.signal.aborted) {
-                    setStatus('error');
-                }
-            }
-        }
-
-        void verifyToken();
-
-        return () => controller.abort();
-    }, []);
-
-    if (status === 'checking') {
+    if (isLoading) {
         return (
             <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}>
                 <CircularProgress />
@@ -60,17 +41,7 @@ export default function RequireAuth() {
         );
     }
 
-    if (status === 'unauthenticated') {
-        return (
-            <Navigate
-                to="/login"
-                replace
-                state={{ from: location }}
-            />
-        );
-    }
-
-    if (status === 'error') {
+    if (isError) {
         return <Alert severity="error">Unable to verify your session.</Alert>;
     }
 

@@ -10,17 +10,17 @@ import {
 } from '@mui/material';
 import Button from '../ui/Button';
 import QuantitySelector from '../ui/QuantitySelector';
-import { PreviewCatalogItem } from '../../api/dtos/catalog.dto';
+import { CatalogItemDto } from '../../api/dtos/catalog.dto';
 import LeftInStockLabel from '../ui/LeftInStockLabel';
 import CategoryChips from '../ui/CategoryChips';
 
 export interface CatalogItemProps {
-    item: PreviewCatalogItem;
+    item: CatalogItemDto;
     isInCart: boolean;
     quantity: number;
     updateQuantity: (productId: string, quantity: number) => void;
-    onAddToCart: (item: PreviewCatalogItem, quantity: number) => void;
-    onOpen: (item: PreviewCatalogItem) => void;
+    onAddToCart: (item: CatalogItemDto, quantity: number) => void;
+    onOpen: (item: CatalogItemDto) => void;
 }
 
 export default function CatalogItem({
@@ -76,7 +76,6 @@ export default function CatalogItem({
                         value={quantity}
                         min={0}
                         max = {item.leftInStock}
-                        width={'114.6px'}
                         onChange={(nextQuantity) => {
                             if (nextQuantity === 0) {
                                 updateQuantity(item.id, 0);

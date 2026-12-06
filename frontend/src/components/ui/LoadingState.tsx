@@ -11,9 +11,17 @@ export interface LoadingStateProps {
 
 export default function LoadingState({ text }: LoadingStateProps) {
     return (
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+        <Box
+            sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1
+            }}>
             <CircularProgress size={20} />
-            <Typography color="text.secondary">{text || 'Loading...'}</Typography>
+            <Typography
+                color="text.secondary">
+                {text || 'Loading...'}
+            </Typography>
         </Box>
     );
 }

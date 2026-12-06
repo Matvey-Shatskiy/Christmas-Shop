@@ -1,9 +1,8 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import {
-  FullCatalogItem,
+  CatalogItemDto,
   CreateCatalogItemDto,
-  PreviewCatalogItem,
-  PreviewCatalogItemPaginated,
+  CatalogItemPaginated,
 } from './dtos';
 
 const REACT_APP_API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:3000';
@@ -22,8 +21,8 @@ export const catalogApi = createApi({
   }),
   tagTypes: ['Catalog'],
   endpoints: (builder) => ({
-    getAllItemsForPreview: builder.query<
-      PreviewCatalogItemPaginated,
+    getAllItems: builder.query<
+      CatalogItemPaginated,
       {
         page: number;
         limit: number;
@@ -50,7 +49,7 @@ export const catalogApi = createApi({
 
         return `catalog?${params.toString()}`;
       },
-      transformResponse: (response: PreviewCatalogItemPaginated) => ({
+      transformResponse: (response: CatalogItemPaginated) => ({
         ...response,
         items: response.items.map((item) => ({
           ...item,
@@ -60,25 +59,16 @@ export const catalogApi = createApi({
       providesTags: ['Catalog'],
     }),
 
-    getPreviewItemById: builder.query<PreviewCatalogItem, string>({
-      query: (id) => `/catalog/preview/${id}`,
-      transformResponse: (response: PreviewCatalogItem) => ({
-        ...response,
-        cost: Number(response.cost),
-      }),
-      providesTags: ['Catalog'],
-    }),
-
-    getFullItemById: builder.query<FullCatalogItem, string>({
+    getItemById: builder.query<CatalogItemDto, string>({
       query: (id) => `/catalog/${id}`,
-      transformResponse: (response: FullCatalogItem) => ({
+      transformResponse: (response: CatalogItemDto) => ({
         ...response,
         cost: Number(response.cost),
       }),
       providesTags: ['Catalog'],
     }),
 
-    createItem: builder.mutation<FullCatalogItem, CreateCatalogItemDto>({
+    createItem: builder.mutation<CatalogItemDto, CreateCatalogItemDto>({
       query: (newItem) => ({
         url: '/catalog',
         method: 'POST',
@@ -88,7 +78,7 @@ export const catalogApi = createApi({
     }),
 
     updateItemById: builder.mutation<
-      FullCatalogItem,
+      CatalogItemDto,
       { id: string; updateData: Partial<CreateCatalogItemDto> }
     >({
       query: ({ id, updateData }) => ({
@@ -101,14 +91,11 @@ export const catalogApi = createApi({
   }),
 });
 
-
 export const {
-  useGetAllItemsForPreviewQuery,
-  useLazyGetAllItemsForPreviewQuery,
-  useGetPreviewItemByIdQuery,
-  useGetFullItemByIdQuery,
-  useLazyGetFullItemByIdQuery,
-  useLazyGetPreviewItemByIdQuery,
+  useGetAllItemsQuery,
+  useLazyGetAllItemsQuery,
+  useGetItemByIdQuery,
+  useLazyGetItemByIdQuery,
   useCreateItemMutation,
   useUpdateItemByIdMutation,
 } = catalogApi;
