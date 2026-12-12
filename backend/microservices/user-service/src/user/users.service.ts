@@ -1,7 +1,6 @@
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from './users.entity';
-import { JwtUtils } from '../../../../libs/common/jwt/jwt.utils';
 import { PasswordUtils } from '../../../../libs/common/hash/password.utils';
 import { Injectable } from '@nestjs/common';
 import { RpcException } from '@nestjs/microservices';
@@ -19,22 +18,7 @@ export class UsersService {
     return this.userRepository.findOne({ where: { id } });
   }
 
-  async findAllUsersWithFilter(filter: { email?: string, name?: string }): Promise<User[]> {
-    const qb = this.userRepository.createQueryBuilder('user');
-
-    if (filter.email) {
-      qb.andWhere('user.email LIKE :email', { email: `%${filter.email}%` });
-    }
-
-    if (filter.name) {
-      qb.andWhere('user.name LIKE :name', { name: `%${filter.name}%` });
-    }
-
-    const result = await qb.getMany();
-    return result;
-  }
-
-  async registerUser(name: string, email: string, password: string): Promise<User> {
+  async registerUser(name: string, email: string, password: string, status: string): Promise<User> {
     console.log(`Registering user with name: ${name}, email: ${email}`);
     const password_hash = await PasswordUtils.hashPassword(password);
     try {
@@ -49,11 +33,9 @@ export class UsersService {
       console.error('Error occurred while registering user:', error);
       throw error;
     }
-    const user = this.userRepository.create({ name, email, password_hash });
+    const user = this.userRepository.create({ name, email, password_hash, status });
     return this.userRepository.save(user);
   }
-
-
 
   async loginUser(email: string, password: string): Promise<User> {
     const user = await this.userRepository.findOne({ where: { email } });

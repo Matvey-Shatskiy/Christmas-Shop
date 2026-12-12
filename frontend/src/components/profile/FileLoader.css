@@ -1,0 +1,13 @@
+.upload-link {
+  cursor: pointer;
+  color: #1976d2;
+  text-decoration: underline;
+}
+
+.upload-link:hover {
+  color: #000000;
+}
+
+.upload-link:active {
+  color: #000000;
+}

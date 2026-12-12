@@ -11,14 +11,9 @@ export class UserController {
     return this.usersService.findById(data.id);
   }
 
-  @MessagePattern('user.get_all_users_with_filter')
-  async handleGetAllUsersWithFilter(@Payload() data: { email?: string, name?: string }) {
-    return this.usersService.findAllUsersWithFilter(data);
-  }
-
   @MessagePattern('user.register')
-  async handleRegister(@Payload() data: { name: string; email: string; password: string }) {
-    return this.usersService.registerUser(data.name, data.email, data.password);
+  async handleRegister(@Payload() data: { name: string; email: string; password: string; status: string }) {
+    return this.usersService.registerUser(data.name, data.email, data.password, data.status);
   }
 
   @MessagePattern('user.login')

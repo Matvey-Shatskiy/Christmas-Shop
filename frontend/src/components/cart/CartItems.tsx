@@ -57,7 +57,7 @@ export default function CartItems({ items, updateQuantity, removeItem, isMutatin
                             }}>
                             <QuantitySelector
                                 min={0}
-                                max={item.product?.leftInStock}
+                                max={item.product?.quantity}
                                 value={item.quantity}
                                 onChange={(quantity) => updateQuantity(item.productId, quantity)}
                                 disabled={!item.product || isMutating}
@@ -81,5 +81,3 @@ export default function CartItems({ items, updateQuantity, removeItem, isMutatin
         </Box>
     );
 }
-
-

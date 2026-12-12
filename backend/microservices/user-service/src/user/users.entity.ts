@@ -16,4 +16,7 @@ export class User {
 
   @Column({ type: 'varchar', nullable: true })
   jwt_token: string | null;
+
+  @Column({ type: 'varchar' })
+  status: string;
 }

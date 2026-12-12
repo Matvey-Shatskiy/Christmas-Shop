@@ -1,8 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
 import { Catalog } from './catalog.entity';
 import type { SortType } from './types/SortType';
+import { timingSafeEqual } from 'crypto';
 
 @Injectable()
 export class CatalogService {
@@ -45,6 +46,32 @@ export class CatalogService {
     return [field, order]
   }
 
+  private adminPasswordValid(candidate?: string): boolean {
+    const expected = process.env.ADMIN_PASSWORD;
+
+    if (!expected) {
+      throw new InternalServerErrorException(
+        'ADMIN_PASSWORD is not configured',
+      );
+    }
+
+    if (!candidate) {
+      return false;
+    }
+
+    const candidateBuffer = Buffer.from(candidate);
+    const expectedBuffer = Buffer.from(expected);
+
+    return (
+      candidateBuffer.length === expectedBuffer.length &&
+      timingSafeEqual(candidateBuffer, expectedBuffer)
+    );
+  }
+
+  async isAdminPasswordValid(candidate?: string): Promise<boolean> {
+    return this.adminPasswordValid(candidate);
+  }
+
   async createCatalogItem(catalogData: Partial<Catalog>): Promise<Catalog> {
     const catalog = this.catalogRepository.create(catalogData);
     return this.catalogRepository.save(catalog);
@@ -59,7 +86,15 @@ export class CatalogService {
           cost: true,
           imageUrl: true,
         },
-      });
+      }
+    );
+  }
+
+  async getCatalogItemsByUserId(userId: string): Promise<Catalog[]> {
+    console.log('Fetching catalog items for userId:', userId);
+    return this.catalogRepository.find({
+      where: { createdBy: userId },
+    });
   }
 
   async getAllCatalogItemsForPreview(
@@ -96,14 +131,15 @@ export class CatalogService {
         'catalog.title',
         'catalog.cost',
         'catalog.imageUrl',
-        'catalog.leftInStock',
+        'catalog.quantity',
         'catalog.category',
+        'catalog.createdBy',
       ])
 
     console.log('isHot:', isHot);
 
     if (isHotParam) {
-      qb.andWhere('catalog.leftInStock <= 10 and catalog.leftInStock > 0');
+      qb.andWhere('catalog.quantity <= 10 and catalog.quantity > 0');
     }
 
     if (search) {
@@ -162,6 +198,15 @@ export class CatalogService {
     return this.catalogRepository.save(catalogItem);
   }
 
+  async deleteCatalogItemById(id: string): Promise<boolean> {
+    const catalogItem = await this.catalogRepository.findOne({ where: { id } });
+    if (!catalogItem) {
+      return false;
+    }
+    await this.catalogRepository.remove(catalogItem);
+    return true;
+  }
+
   async updateQuantities(
     items: Array<{ item_id: string; quantity: number }>,
   ): Promise<{ success: true }> {
@@ -174,7 +219,7 @@ export class CatalogService {
         throw new Error(`Catalog item with ID ${item.item_id} not found.`);
       }
 
-      catalogItem.leftInStock = item.quantity;
+      catalogItem.quantity = item.quantity;
       await this.catalogRepository.save(catalogItem);
     });
 

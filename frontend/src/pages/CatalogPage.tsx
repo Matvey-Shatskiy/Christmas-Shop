@@ -12,7 +12,7 @@ import CatalogItem from '../components/catalog/CatalogItem';
 import CatalogItemModal from '../components/catalog/CatalogItemModal';
 import CatalogFilter, { CatalogFilterValues } from '../components/catalog/CatalogFilter';
 import EmptyStateCatalogPage from '../components/catalog/EmptyStateCatalogPage';
-import CatalogToTopButton from '../components/catalog/CatalogToTopButton';
+import ToTopButton from '../components/ui/ToTopButton';
 import CatalogLoadButton from '../components/catalog/CatalogLoadButton';
 
 export default function CatalogPage() {
@@ -175,7 +175,7 @@ export default function CatalogPage() {
                       addItem(product.id, quantity)
                     }
                     onOpen={setSelectedItem}
-                  />
+                  /> 
                 );
               }))}
           </Box>
@@ -201,7 +201,7 @@ export default function CatalogPage() {
         </Box>
 
         {isEmpty ? null : (
-          <CatalogToTopButton />
+          <ToTopButton />
         )}
 
         <CatalogItemModal

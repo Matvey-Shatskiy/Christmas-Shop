@@ -1,6 +1,6 @@
 import { Button } from '@mui/material';
 
-export default function CatalogToTopButton() {
+export default function ToTopButton() {
     return (
         <Button
             variant="contained"

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate, Link as RouterLink } from 'react-router-dom';
-import { Alert, Box, Link, Paper, Stack, Typography } from '@mui/material';
+import { Alert, Box, Link, Paper, Typography } from '@mui/material';
 import { useRegisterUserMutation } from '../../api/user.api';
 import Input from '../ui/Input';
 import Button from '../ui/Button';
+import UserStatusSelector from './UserStatusSelector';
 import '../../index.css';
 
 function getErrorMessage(error: any): string {
@@ -20,10 +21,13 @@ function getErrorMessage(error: any): string {
   return 'Some problems occurred. Please, check input information or try again.';
 }
 
+type UserStatus = 'customer' | 'seller';
+
 export default function Register() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [status, setStatus] = useState<UserStatus>('customer');
   const [errorMessage, setErrorMessage] = useState('');
 
   const [registerUser, { isLoading }] = useRegisterUserMutation();
@@ -34,7 +38,7 @@ export default function Register() {
     setErrorMessage('');
 
     try {
-      await registerUser({ name, email, password }).unwrap();
+      await registerUser({ name, email, password, status }).unwrap();
       navigate('/login');
     } catch (err: any) {
       setErrorMessage(getErrorMessage(err));
@@ -102,6 +106,11 @@ export default function Register() {
           onChange={(e) => setPassword(e.target.value)}
           required
           placeholder="Minimum 6 characters"
+        />
+
+        <UserStatusSelector
+          value={status}
+          onChange={(newStatus) => setStatus(newStatus)}
         />
 
         {errorMessage && <Alert severity="error">{errorMessage}</Alert>}

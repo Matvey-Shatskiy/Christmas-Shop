@@ -1,5 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
+import * as express from 'express';
+import { join } from 'path';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { RpcExceptionFilter } from '../../../libs/common/filters/rpc-exception.filter';
 
@@ -27,8 +29,14 @@ async function bootstrap() {
   app.enableCors();
 
   const port = process.env.PORT || 3000;
-  await app.listen(port);
+
+  app.use(
+    '/uploads',
+    express.static(join(process.cwd(), 'uploads')),
+  );
   
+  await app.listen(port);
+
   console.log(`Gateway is running on: http://localhost:${port}`);
   console.log(`Swagger UI is available on: http://localhost:${port}/api`);
 }

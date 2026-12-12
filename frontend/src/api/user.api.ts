@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { RegisterUserDto } from './dtos/user.dto';
 
 const REACT_APP_API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:3000';
 
@@ -39,7 +40,7 @@ export const userApi = createApi({
       providesTags: ['User'],
     }),
 
-    registerUser: builder.mutation<any, { name: string; email: string; password: string }>({
+    registerUser: builder.mutation<any, RegisterUserDto>({
       query: (credentials) => ({
         url: '/users/register',
         method: 'POST',

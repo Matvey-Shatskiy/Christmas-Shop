@@ -68,6 +68,7 @@ export class UsersController {
     },
   })
   async login(@Body() loginDto: { email: string; password: string }) {
+    console.log(`Logging in user with email: ${loginDto.email}`);
     return await firstValueFrom(
       this.userClient.send('user.login', loginDto),
     );

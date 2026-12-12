@@ -3,9 +3,10 @@ export interface CatalogItemDto {
   title: string;
   cost: number;
   description: string;
-  imageUrl?: string | null;
-  leftInStock: number;
+  imageUrl?: string;
+  quantity: number;
   category: string;
+  createdBy: string;
 }
 
 export interface CatalogItemPaginated {
@@ -20,7 +21,19 @@ export interface CreateCatalogItemDto {
   cost: number;
   description: string;
   imageUrl?: string;
-  leftInStock: number;
+  quantity: number;
+  category: string;
+  createdBy: string | null;
+}
+
+export interface UpdateCatalogItemDto {
+  id: string; 
+  title: string;
+  cost: number;
+  description: string;
+  imageUrl?: string;
+  quantity: number;
+  category: string; 
 }
 
 export interface CatalogItemsByIdsDto {

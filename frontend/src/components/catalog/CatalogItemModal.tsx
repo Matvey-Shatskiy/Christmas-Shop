@@ -82,13 +82,13 @@ export default function CatalogItemModal(props: CatalogItemModalProps) {
                     >
                         {Number(fullItem.cost).toFixed(2)} $
                     </Typography>
-                    <LeftInStockLabel count={fullItem.leftInStock} />
+                    <LeftInStockLabel count={fullItem.quantity} />
                     {isInCart(fullItem.id) ? (
                         <Box sx={{ mt: 2, display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
                             <QuantitySelector
                                 value={quantity}
                                 min={0}
-                                max={fullItem.leftInStock}
+                                max={fullItem.quantity}
                                 width={'100%'}
                                 onChange={(nextQuantity) => {
                                     updateQuantity(fullItem.id, nextQuantity);
@@ -107,7 +107,7 @@ export default function CatalogItemModal(props: CatalogItemModalProps) {
                     ) : (
                         <Button
                             type="button"
-                            disabled={fullItem.leftInStock === 0}
+                            disabled={fullItem.quantity === 0}
                             onClick={() => {
                                 console.log('Adding item to cart:', fullItem);
                                 onAddToCart(fullItem, 1);

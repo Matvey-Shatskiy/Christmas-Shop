@@ -3,12 +3,14 @@ export interface IUser {
   name: string;
   email: string;
   jwt_token?: string | null;
+  status: string;
 }
 
 export interface RegisterUserDto {
   name: string;
   email: string;
   password: string;
+  status: string;
 }
 
 export interface LoginUserDto {

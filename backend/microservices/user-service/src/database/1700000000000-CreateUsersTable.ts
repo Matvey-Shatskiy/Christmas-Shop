@@ -35,6 +35,11 @@ export class CreateUsersTable1700000000000 implements MigrationInterface {
             type: 'varchar',
             isNullable: true,
           },
+          {
+            name: 'status',
+            type: 'varchar',
+            isNullable: false,
+          }
         ],
       }),
       true,

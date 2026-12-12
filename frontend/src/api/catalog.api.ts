@@ -3,6 +3,7 @@ import {
   CatalogItemDto,
   CreateCatalogItemDto,
   CatalogItemPaginated,
+  UpdateCatalogItemDto,
 } from './dtos';
 
 const REACT_APP_API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:3000';
@@ -68,6 +69,26 @@ export const catalogApi = createApi({
       providesTags: ['Catalog'],
     }),
 
+    getAllItemsByUserId: builder.query<CatalogItemDto[], string>({
+      query: (userId) => `/catalog/user/${userId}`,
+      transformResponse: (response: CatalogItemDto[]) => {
+        return response.map((item) => ({
+          ...item,
+          cost: Number(item.cost),
+        }));
+      },
+      providesTags: ['Catalog'],
+    }),
+
+    verifyAdminPassword: builder.mutation<boolean, string>({
+      query: (password) => ({
+        url: '/catalog/verify',
+        method: 'POST',
+        body: { password },
+      }),
+      transformResponse: (response: { valid: boolean }) => response.valid,
+    }),
+
     createItem: builder.mutation<CatalogItemDto, CreateCatalogItemDto>({
       query: (newItem) => ({
         url: '/catalog',
@@ -77,14 +98,32 @@ export const catalogApi = createApi({
       invalidatesTags: ['Catalog'],
     }),
 
-    updateItemById: builder.mutation<
-      CatalogItemDto,
-      { id: string; updateData: Partial<CreateCatalogItemDto> }
-    >({
-      query: ({ id, updateData }) => ({
+    uploadCatalogImage: builder.mutation<{ imageUrl: string }, File>({
+      query: (file) => {
+        const body = new FormData();
+        body.append('file', file);
+
+        return {
+          url: '/catalog/upload',
+          method: 'POST',
+          body,
+        };
+      },
+    }),
+
+    updateItemById: builder.mutation<CatalogItemDto, UpdateCatalogItemDto >({
+      query: ({ id, ...updateData }) => ({
         url: `/catalog/${id}`,
         method: 'PUT',
         body: updateData,
+      }),
+      invalidatesTags: ['Catalog'],
+    }),
+
+    deleteItemById: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/catalog/${id}`,
+        method: 'DELETE',
       }),
       invalidatesTags: ['Catalog'],
     }),
@@ -95,7 +134,11 @@ export const {
   useGetAllItemsQuery,
   useLazyGetAllItemsQuery,
   useGetItemByIdQuery,
+  useGetAllItemsByUserIdQuery,
   useLazyGetItemByIdQuery,
+  useVerifyAdminPasswordMutation,
   useCreateItemMutation,
+  useUploadCatalogImageMutation,
   useUpdateItemByIdMutation,
+  useDeleteItemByIdMutation,
 } = catalogApi;

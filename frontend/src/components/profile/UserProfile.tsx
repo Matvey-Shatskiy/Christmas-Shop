@@ -38,12 +38,6 @@ export default function UserProfile({
                 gap: 2,
             }}
         >
-            <Avatar
-                src="/images/avatar-placeholder.png"
-                alt={user?.name || 'Guest User'}
-                sx={{ width: 112, height: 112, bgcolor: 'primary.main' }}
-            />
-
             {isUserLoading ? (
                 <Box sx={{ direction: "row", alignItems: "center", gap: 1 }}>
                     <CircularProgress size={18} />

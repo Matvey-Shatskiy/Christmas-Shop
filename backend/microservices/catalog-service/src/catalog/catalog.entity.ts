@@ -21,8 +21,11 @@ export class Catalog {
   createdAt: Date;
 
   @Column({ type: 'int' })
-  leftInStock: number;
+  quantity: number;
 
   @Column({ type: 'varchar'})
   category: string;
+
+  @Column({ type: 'varchar'})
+  createdBy: string;
 }

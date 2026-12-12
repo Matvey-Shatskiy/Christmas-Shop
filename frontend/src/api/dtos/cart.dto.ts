@@ -3,7 +3,7 @@ export interface CartProductDto {
   title: string;
   cost: number;
   imageUrl: string | null;
-  leftInStock: number;
+  quantity: number;
 }
 
 export interface CartItemDto {
