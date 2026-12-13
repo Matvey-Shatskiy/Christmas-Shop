@@ -1,9 +1,8 @@
-import { Injectable, InternalServerErrorException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
 import { Catalog } from './catalog.entity';
 import type { SortType } from './types/SortType';
-import { timingSafeEqual } from 'crypto';
 
 @Injectable()
 export class CatalogService {
@@ -13,7 +12,7 @@ export class CatalogService {
   ) { }
 
   private sortByUtil(sortBy: string | undefined): [field: string, order: SortType] {
-    let field = 'catalog.createdAt';
+    let field = 'catalog.created_at';
     let order = 'ASC' as SortType;
     switch (sortBy) {
       case 'price-asc':
@@ -33,43 +32,17 @@ export class CatalogService {
         order = 'DESC';
         break;
       case 'createdAt-asc':
-        field = 'catalog.createdAt';
+        field = 'catalog.created_at';
         order = 'ASC';
         break;
       case 'createdAt-desc':
-        field = 'catalog.createdAt';
+        field = 'catalog.created_at';
         order = 'DESC';
         break;
       case 'default':
         break;
     }
     return [field, order]
-  }
-
-  private adminPasswordValid(candidate?: string): boolean {
-    const expected = process.env.ADMIN_PASSWORD;
-
-    if (!expected) {
-      throw new InternalServerErrorException(
-        'ADMIN_PASSWORD is not configured',
-      );
-    }
-
-    if (!candidate) {
-      return false;
-    }
-
-    const candidateBuffer = Buffer.from(candidate);
-    const expectedBuffer = Buffer.from(expected);
-
-    return (
-      candidateBuffer.length === expectedBuffer.length &&
-      timingSafeEqual(candidateBuffer, expectedBuffer)
-    );
-  }
-
-  async isAdminPasswordValid(candidate?: string): Promise<boolean> {
-    return this.adminPasswordValid(candidate);
   }
 
   async createCatalogItem(catalogData: Partial<Catalog>): Promise<Catalog> {
@@ -84,16 +57,15 @@ export class CatalogService {
         select: {
           title: true,
           cost: true,
-          imageUrl: true,
+          image_url: true,
         },
       }
     );
   }
 
   async getCatalogItemsByUserId(userId: string): Promise<Catalog[]> {
-    console.log('Fetching catalog items for userId:', userId);
     return this.catalogRepository.find({
-      where: { createdBy: userId },
+      where: { created_by: userId },
     });
   }
 
@@ -130,10 +102,10 @@ export class CatalogService {
         'catalog.id',
         'catalog.title',
         'catalog.cost',
-        'catalog.imageUrl',
+        'catalog.image_url',
         'catalog.quantity',
         'catalog.category',
-        'catalog.createdBy',
+        'catalog.created_by',
       ])
 
     console.log('isHot:', isHot);

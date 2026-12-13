@@ -79,20 +79,6 @@ export class CatalogController {
     );
   }
 
-  @Post('verify')
-  async verifyAdminPassword(
-    @Body() body: { password?: string },
-  ): Promise<{ valid: boolean }> {
-    const valid = await firstValueFrom(
-      this.catalogClient.send<boolean, { password?: string }>(
-        'catalog.verify_admin_password',
-        { password: body?.password },
-      ),
-    );
-
-    return { valid };
-  }
-
   @Get('preview/:id')
   @ApiOperation({ summary: 'Get a catalog item preview by ID' })
   @ApiParam({ name: 'id', required: true, type: String, example: '00000000-0000-0000-0000-000000000001' })
@@ -130,7 +116,7 @@ export class CatalogController {
   @ApiBody({
     schema: {
       type: 'object',
-      required: ['title', 'cost', 'description', 'leftInStock'],
+      required: ['title', 'cost', 'description', 'quantity'],
       properties: {
         title: { type: 'string', example: 'Glass Christmas Ball' },
         cost: { type: 'number', example: 24.99 },

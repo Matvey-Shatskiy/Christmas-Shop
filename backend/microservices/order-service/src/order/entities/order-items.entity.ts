@@ -22,6 +22,9 @@ export class OrderItem {
   @JoinColumn({ name: 'order_id' })
   order: Order;
 
+  @Column({ type: 'varchar', nullable: true })
+  image_url: string | null;
+
   @Column({ type: 'uuid' })
   order_id: string;
 }

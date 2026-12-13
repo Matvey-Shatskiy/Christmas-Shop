@@ -13,6 +13,9 @@ export class User {
 
   @Column({ type: 'varchar' })
   name: string;
+  
+  @Column({ name: 'avatar_url', type: 'varchar', nullable: true })
+  avatar_url: string | null;
 
   @Column({ type: 'varchar', nullable: true })
   jwt_token: string | null;

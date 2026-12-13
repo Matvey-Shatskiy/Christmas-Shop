@@ -4,7 +4,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/layout/Header';
 import Register from './components/auth/Register';
 import Login from './components/auth/Login';
-import Profile from './pages/ProfilePage';
+import ProfilePage from './pages/ProfilePage';
 import CatalogPage from './pages/CatalogPage';
 import CartPage from './pages/CartPage';
 import { Box } from '@mui/material';
@@ -32,7 +32,7 @@ export default function App() {
 
         <Route element={<RequireAuth />}>
           <Route path="/main" element={<CatalogPage />} />
-          <Route path="/profile" element={<Profile />} />
+          <Route path="/profile" element={<ProfilePage />} />
           <Route path="/cart" element={<CartPage />} />
         </Route>
 

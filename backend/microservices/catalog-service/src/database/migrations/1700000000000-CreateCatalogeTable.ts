@@ -43,7 +43,7 @@ export class CreateCatalogTable1700000000000 implements MigrationInterface {
             isNullable: false,
           },
           {
-            name: 'left_in_stock',
+            name: 'quantity',
             type: 'int',
             isNullable: false,
           }

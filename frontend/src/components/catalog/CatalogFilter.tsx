@@ -21,6 +21,8 @@ export interface CatalogFilterValues {
 
 interface CatalogFiltersProps {
     value: CatalogFilterValues;
+    margin?: string;
+    width?: string;
     onChange: (filters: CatalogFilterValues) => void;
 }
 
@@ -35,6 +37,8 @@ const defaultFilters: CatalogFilterValues = {
 
 export default function CatalogFilter({
     value,
+    margin,
+    width,
     onChange,
 }: CatalogFiltersProps) {
 
@@ -71,14 +75,14 @@ export default function CatalogFilter({
             sx={{
                 backgroundColor: 'white',
                 borderRadius: 2,
-                width: '350px',
+                width: width || '350px',
                 height: '100%',
                 maxHeight: 585,
                 p: 2,
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 2,
-                margin: "32px 0px 0px 24px",
+                margin: margin || "32px 0px 0px 24px",
             }}
         >
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>

@@ -9,13 +9,6 @@ export class CatalogController {
     private readonly catalogService: CatalogService
   ) { }
 
-  @MessagePattern('catalog.verify_admin_password')
-  async handleVerifyAdminPassword(
-    @Payload() data: { password?: string },
-  ): Promise<boolean> {
-    return this.catalogService.isAdminPasswordValid(data?.password);
-  }
-
   @MessagePattern('catalog.get_all_catalog_items_for_preview')
   async handleGetAllCatalogItemsForPreview(
     @Payload() data: {

@@ -6,7 +6,7 @@ export class AddCreatedByColumnToCatalog1733080000000
         await queryRunner.addColumn(
             'catalog',
             new TableColumn({
-                name: 'createdBy',
+                name: 'created_by',
                 type: 'varchar',
                 isNullable: true,
             }),

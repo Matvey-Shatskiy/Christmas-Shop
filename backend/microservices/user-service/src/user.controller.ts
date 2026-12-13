@@ -26,4 +26,16 @@ export class UserController {
     await this.usersService.logoutUser(data.userId);
     return { message: `User with ID ${data.userId} logged out successfully.` };
   }
+
+  @MessagePattern('user.update_profile')
+  async handleUpdateProfile(
+    @Payload() data: { id: string; name: string; email: string; avatarUrl?: string },
+  ) {
+    return this.usersService.updateProfile(
+      data.id,
+      data.name,
+      data.email,
+      data.avatarUrl,
+    );
+  }
 }

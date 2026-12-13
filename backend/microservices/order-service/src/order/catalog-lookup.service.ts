@@ -7,7 +7,7 @@ export interface CatalogProduct {
   title: string;
   cost: number | string;
   imageUrl?: string | null;
-  leftInStock: number;
+  quantity: number;
 }
 
 @Injectable()

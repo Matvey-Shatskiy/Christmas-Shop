@@ -15,10 +15,10 @@ export class Catalog {
   description: string;
 
   @Column({ type: 'varchar', nullable: true })
-  imageUrl: string | null;
+  image_url: string | null;
 
   @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
-  createdAt: Date;
+  created_at: Date;
 
   @Column({ type: 'int' })
   quantity: number;
@@ -27,5 +27,5 @@ export class Catalog {
   category: string;
 
   @Column({ type: 'varchar'})
-  createdBy: string;
+  created_by: string;
 }

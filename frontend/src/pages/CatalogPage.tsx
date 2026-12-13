@@ -159,7 +159,7 @@ export default function CatalogPage() {
                 <EmptyStateCatalogPage />
               </Box>
             ) : (
-              loadedItems.map((item) => {
+              loadedItems.map((item: CatalogItemDto) => {
                 const cartLine = cartItems.find(
                   (line) => line.productId === item.id,
                 );

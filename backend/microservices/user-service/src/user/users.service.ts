@@ -15,7 +15,13 @@ export class UsersService {
   ) { }
 
   async findById(id: string): Promise<User | null> {
-    return this.userRepository.findOne({ where: { id } });
+    return this.userRepository.findOne({ where: { id }, select : {
+      id: true,
+      name: true,
+      email: true,
+      avatar_url: true,
+      status: true,
+    } });
   }
 
   async registerUser(name: string, email: string, password: string, status: string): Promise<User> {
@@ -71,5 +77,43 @@ export class UsersService {
       user.jwt_token = null;
       await this.userRepository.save(user);
     }
+  }
+  
+  async updateProfile(
+    id: string,
+    name: string,
+    email: string,
+    avatarUrl?: string,
+  ): Promise<Pick<User, 'id' | 'name' | 'email' | 'avatar_url' | 'status'>> {
+    const user = await this.userRepository.findOne({ where: { id } });
+    if (!user) {
+      throw new RpcException({
+        statusCode: 404,
+        message: 'User not found',
+      });
+    }
+
+    const existingUser = await this.userRepository.findOne({ where: { email } });
+    if (existingUser && existingUser.id !== id) {
+      throw new RpcException({
+        statusCode: 409,
+        message: 'User with this email already exists',
+      });
+    }
+
+    user.name = name;
+    user.email = email;
+    if (avatarUrl) {
+      user.avatar_url = avatarUrl;
+    }
+
+    const updatedUser = await this.userRepository.save(user);
+    return {
+      id: updatedUser.id,
+      name: updatedUser.name,
+      email: updatedUser.email,
+      avatar_url: updatedUser.avatar_url,
+      status: updatedUser.status,
+    };
   }
 }

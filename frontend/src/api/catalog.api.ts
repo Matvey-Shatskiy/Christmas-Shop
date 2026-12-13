@@ -80,15 +80,6 @@ export const catalogApi = createApi({
       providesTags: ['Catalog'],
     }),
 
-    verifyAdminPassword: builder.mutation<boolean, string>({
-      query: (password) => ({
-        url: '/catalog/verify',
-        method: 'POST',
-        body: { password },
-      }),
-      transformResponse: (response: { valid: boolean }) => response.valid,
-    }),
-
     createItem: builder.mutation<CatalogItemDto, CreateCatalogItemDto>({
       query: (newItem) => ({
         url: '/catalog',
@@ -136,7 +127,6 @@ export const {
   useGetItemByIdQuery,
   useGetAllItemsByUserIdQuery,
   useLazyGetItemByIdQuery,
-  useVerifyAdminPasswordMutation,
   useCreateItemMutation,
   useUploadCatalogImageMutation,
   useUpdateItemByIdMutation,

@@ -1,18 +1,29 @@
-import { Typography } from '@mui/material'
+import { Avatar, Typography, Box } from '@mui/material'
 import { IUser } from '../../api/dtos/user.dto';
 
 interface SellerLabelProps {
-    user: IUser;
+    user: IUser | undefined;
     createdBy: string;
 }
 
 export default function SellerLabel({ user, createdBy }: SellerLabelProps) {
+    if (!user) return null;
+
     return (
-        <Typography
-            variant='body2'
-            sx={{ fontWeight: 500, color: 'text.primary' }}
+        <Box
+            sx={{ display: 'flex', alignItems: 'center' }}
         >
-            {createdBy === localStorage.getItem('userId') ? 'You' : `${user?.name || 'Unknown'}`}
-        </Typography>
+            <Avatar
+                src={user.avatarUrl || '/images/default-avatar.png'}
+                alt={user.name || 'Seller Avatar'}
+                sx={{ width: 24, height: 24, mr: 1 }}
+            />
+            <Typography
+                variant='body2'
+                sx={{ fontWeight: 500, color: 'text.primary' }}
+            >
+                {createdBy === localStorage.getItem('userId') ? 'You' : `${user?.name || 'Unknown'}`}
+            </Typography>
+        </Box>
     )
 }

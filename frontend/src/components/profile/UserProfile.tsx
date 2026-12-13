@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
     Avatar,
     Box,
@@ -9,6 +9,7 @@ import {
 import Button from '../ui/Button';
 import '../../index.css';
 import { IUser } from '@/api/dtos/user.dto';
+import UpdateUserProfileModal from './UpdateUserProfileMoodal';
 
 interface UserProfileProps {
     user: IUser | undefined;
@@ -23,6 +24,8 @@ export default function UserProfile({
     handleLogout,
     isLoggingOut
 }: UserProfileProps) {
+    const [isEditOpen, setIsEditOpen] = useState(false);
+    console.log('User data in UserProfile:', user);
     return (
         <Paper
             component="aside"
@@ -44,21 +47,31 @@ export default function UserProfile({
                     <Typography>Loading profile...</Typography>
                 </Box>
             ) : (
-                <Box sx={{ width: "100%", textAlign: "center", gap: 0.75 }}>
-                    <Typography
-                        variant="h6"
-                        sx={{ fontWeight: 700 }}>
+                <Box sx={{ width: '100%', textAlign: 'center' }}>
+                    <Avatar
+                        src={user?.avatarUrl ?? undefined}
+                        alt={user?.name || 'User avatar'}
+                        sx={{ width: 88, height: 88, mx: 'auto', mb: 1.5, fontSize: 36 }}
+                    >
+                        {user?.name?.charAt(0).toUpperCase() || 'U'}
+                    </Avatar>
+                    <Typography variant="h6" sx={{ fontWeight: 700 }}>
                         {user?.name || 'Guest User'}
                     </Typography>
-                    <Typography
-                        color="text.secondary"
-                        sx={{
-                            wordBreak: 'break-word'
-                        }}>
+                    <Typography color="text.secondary" sx={{ wordBreak: 'break-word' }}>
                         {user?.email || 'no-email@example.com'}
                     </Typography>
                 </Box>
             )}
+
+            <Button
+                type="button"
+                variant="outlined"
+                onClick={() => setIsEditOpen(true)}
+                disabled={!user || isUserLoading}
+            >
+                Edit Profile
+            </Button>
 
             <Button
                 type="button"
@@ -68,6 +81,12 @@ export default function UserProfile({
             >
                 {isLoggingOut ? 'Logging out...' : 'Log Out'}
             </Button>
+
+            <UpdateUserProfileModal
+                isOpen={isEditOpen}
+                onClose={() => setIsEditOpen(false)}
+                user={user}
+            />
         </Paper>
     );
 }

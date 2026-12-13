@@ -4,7 +4,7 @@ import {
     CardMedia,
     Typography,
 } from '@mui/material';
-import { CatalogItemDto, UpdateCatalogItemDto } from '../../api/dtos/catalog.dto';
+import { UpdateCatalogItemDto } from '../../api/dtos/catalog.dto';
 import LeftInStockLabel from '../ui/LeftInStockLabel';
 import CategoryChips from '../ui/CategoryChips';
 import SellerItemButtons from './SellerItemButtons';
@@ -19,7 +19,7 @@ export default function UserCatalogItem({
     onOpen,
 }: UserCatalogItemProps) {
     const imageUrl = item.imageUrl || '/images/gift-for-work.png';
-
+    console.log('UserCatalogItem item category:', item.category);
     const [deleteItem] = useDeleteItemByIdMutation();
 
     const handleOnUpdate = () => {
@@ -33,10 +33,10 @@ export default function UserCatalogItem({
     return (
         <Box
             sx={{
+                position: 'relative',
                 width: 310,
                 borderRadius: 2,
                 border: '1px solid #ccc',
-
                 display: 'flex',
                 flexDirection: 'column',
                 bgcolor: 'white'
@@ -65,7 +65,6 @@ export default function UserCatalogItem({
                         mb: 1
                     }}
                 />
-
                 <Box
                     sx={{
                         width: '100%',

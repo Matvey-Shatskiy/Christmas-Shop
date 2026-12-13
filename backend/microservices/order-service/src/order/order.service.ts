@@ -24,7 +24,7 @@ export class OrderService {
         const productIds = orderData.items.map((item) => item.item_id);
         const productsById = await this.catalogLookup.requireByIds(productIds);
         const updatedQuantities = await this.catalogLookup.updateQuantities([
-            { item_id: productIds[0], quantity: productsById.get(productIds[0].toLowerCase()).leftInStock - orderData.items[0].quantity }
+            { item_id: productIds[0], quantity: productsById.get(productIds[0].toLowerCase()).quantity - orderData.items[0].quantity }
         ]);
         const order = this.orderRepository.create({
             user_id: orderData.user_id,
@@ -35,6 +35,7 @@ export class OrderService {
                     title: product.title,
                     price: Number(product.cost),
                     quantity: item.quantity,
+                    image_url: product.imageUrl || null,
                 };
             }),
         });
@@ -56,6 +57,7 @@ export class OrderService {
                 items: true
             }
         });
+        console.log('Retrieved orders:', orders);
         return orders.map((order, index) => {
             return { ...order, orderIndex: orders.length - index }
         })

@@ -6,6 +6,7 @@ export default function ToTopButton() {
             variant="contained"
             sx={{
                 color: '#ff4646',
+                border: '1px solid #ff4646',
                 backgroundColor: '#ffffff',
                 '&:hover': {
                     backgroundColor: '#f0f0f0',

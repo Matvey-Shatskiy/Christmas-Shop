@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { RegisterUserDto } from './dtos/user.dto';
+import { IUser, RegisterUserDto } from './dtos/user.dto';
 
 const REACT_APP_API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:3000';
 
@@ -12,6 +12,7 @@ export const userApi = createApi({
         'getUserById',
         'verifyUser',
         'logoutUser',
+        'updateUserProfile',
       ];
 
       if (!protectedEndpoints.includes(endpoint)) {
@@ -27,7 +28,7 @@ export const userApi = createApi({
   }),
   tagTypes: ['User'],
   endpoints: (builder) => ({
-    getUserById: builder.query<any, string>({
+    getUserById: builder.query<IUser, string>({
       query: (id) => `/users/${id}`,
       providesTags: ['User'],
     }),
@@ -96,6 +97,15 @@ export const userApi = createApi({
         }
       },
     }),
+
+    updateUserProfile: builder.mutation<IUser, FormData>({
+      query: (body) => ({
+        url: '/users/profile',
+        method: 'PUT',
+        body,
+      }),
+      invalidatesTags: ['User'],
+    }),
   }),
 });
 
@@ -106,4 +116,5 @@ export const {
   useRegisterUserMutation,
   useLoginUserMutation,
   useLogoutUserMutation,
+  useUpdateUserProfileMutation,
 } = userApi;
