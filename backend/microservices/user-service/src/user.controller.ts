@@ -31,9 +31,7 @@ export class UserController {
   }
 
   @MessagePattern('user.update_profile')
-  async handleUpdateProfile(
-    @Payload() data: UpdateUserDto,
-  ) {
+  async handleUpdateProfile(@Payload() data: UpdateUserDto) {
     return this.usersService.updateProfile(data);
   }
 }

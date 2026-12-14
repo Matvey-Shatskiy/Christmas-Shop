@@ -7,14 +7,10 @@ import { UpdateQuantity } from './dto/update-quantity.dto';
 
 @Controller()
 export class CatalogController {
-  constructor(
-    private readonly catalogService: CatalogService
-  ) { }
+  constructor(private readonly catalogService: CatalogService) {}
 
   @MessagePattern('catalog.get_all_catalog_items_for_preview')
-  async handleGetAllCatalogItemsForPreview(
-    @Payload() data: CatalogListFiltersDto
-  ) {
+  async handleGetAllCatalogItemsForPreview(@Payload() data: CatalogListFiltersDto) {
     return this.catalogService.getAllCatalogItemsForPreview(data);
   }
 
@@ -54,8 +50,7 @@ export class CatalogController {
   }
 
   @MessagePattern('catalog.update_quantity_by_id')
-  async handleUpdateQuantityById(@Payload() data: UpdateQuantity,
-  ) {
+  async handleUpdateQuantityById(@Payload() data: UpdateQuantity) {
     return this.catalogService.updateQuantities(data);
   }
 }

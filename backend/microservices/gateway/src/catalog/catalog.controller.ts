@@ -22,10 +22,7 @@ import { firstValueFrom } from 'rxjs';
 import { ApiBody, ApiOperation, ApiParam, ApiTags } from '@nestjs/swagger';
 import { CatalogItemsByIdsDto } from './dto/catalog-items-by-ids.dto';
 
-function parseOptionalNumber(
-  value: string | undefined,
-  name: string,
-): number | undefined {
+function parseOptionalNumber(value: string | undefined, name: string): number | undefined {
   if (value === undefined || value.trim() === '') {
     return undefined;
   }
@@ -49,9 +46,7 @@ const imageExtensions: Record<string, string> = {
 @ApiTags('Catalog')
 @Controller('catalog')
 export class CatalogController {
-  constructor(
-    @Inject('CATALOG_SERVICE') private readonly catalogClient: ClientProxy,
-  ) { }
+  constructor(@Inject('CATALOG_SERVICE') private readonly catalogClient: ClientProxy) {}
 
   @Get()
   @ApiOperation({ summary: 'Get catalog items for previews' })
@@ -81,7 +76,12 @@ export class CatalogController {
 
   @Get('preview/:id')
   @ApiOperation({ summary: 'Get a catalog item preview by ID' })
-  @ApiParam({ name: 'id', required: true, type: String, example: '00000000-0000-0000-0000-000000000001' })
+  @ApiParam({
+    name: 'id',
+    required: true,
+    type: String,
+    example: '00000000-0000-0000-0000-000000000001',
+  })
   async getCatalogItemForPreviewById(@Param('id') id: string) {
     return await firstValueFrom(
       this.catalogClient.send('catalog.get_catalog_item_for_preview_by_id', { id }),
@@ -127,14 +127,17 @@ export class CatalogController {
     },
   })
   async createItem(@Body() createItemDto: any) {
-    return await firstValueFrom(
-      this.catalogClient.send('catalog.create_item', createItemDto),
-    );
+    return await firstValueFrom(this.catalogClient.send('catalog.create_item', createItemDto));
   }
 
   @Get(':id')
   @ApiOperation({ summary: 'Get a full catalog item by ID' })
-  @ApiParam({ name: 'id', required: true, type: String, example: '00000000-0000-0000-0000-000000000001' })
+  @ApiParam({
+    name: 'id',
+    required: true,
+    type: String,
+    example: '00000000-0000-0000-0000-000000000001',
+  })
   async getItemById(@Param('id') id: string) {
     return await firstValueFrom(
       this.catalogClient.send('catalog.get_specific_catalog_item_by_id', { id }),
@@ -143,7 +146,12 @@ export class CatalogController {
 
   @Get('user/:id')
   @ApiOperation({ summary: 'Get catalog items created by a specific user' })
-  @ApiParam({ name: 'id', required: true, type: String, example: '00000000-0000-0000-0000-000000000001' })
+  @ApiParam({
+    name: 'id',
+    required: true,
+    type: String,
+    example: '00000000-0000-0000-0000-000000000001',
+  })
   async getItemsByUserId(@Param('id') userId: string) {
     console.log('Fetching catalog items for userId:', userId);
     return await firstValueFrom(
@@ -153,7 +161,12 @@ export class CatalogController {
 
   @Put(':id')
   @ApiOperation({ summary: 'Update a catalog item by ID' })
-  @ApiParam({ name: 'id', required: true, type: String, example: '00000000-0000-0000-0000-000000000001' })
+  @ApiParam({
+    name: 'id',
+    required: true,
+    type: String,
+    example: '00000000-0000-0000-0000-000000000001',
+  })
   @ApiBody({
     schema: {
       type: 'object',
@@ -169,12 +182,17 @@ export class CatalogController {
   async updateItemById(@Param('id') id: string, @Body() updateData: any) {
     return await firstValueFrom(
       this.catalogClient.send('catalog.update_catalog_item_by_id', { id, updateData }),
-    )
+    );
   }
 
   @Delete(':id')
   @ApiOperation({ summary: 'Delete a catalog item by ID' })
-  @ApiParam({ name: 'id', required: true, type: String, example: '00000000-0000-0000-0000-000000000001' })
+  @ApiParam({
+    name: 'id',
+    required: true,
+    type: String,
+    example: '00000000-0000-0000-0000-000000000001',
+  })
   async deleteItemById(@Param('id') id: string) {
     return await firstValueFrom(
       this.catalogClient.send('catalog.delete_catalog_item_by_id', { id }),
@@ -212,9 +230,7 @@ export class CatalogController {
       throw new BadRequestException('Image file is required');
     }
 
-    const publicApiUrl = (
-      process.env.PUBLIC_API_URL || 'http://localhost:3000'
-    ).replace(/\/$/, '');
+    const publicApiUrl = (process.env.PUBLIC_API_URL || 'http://localhost:3000').replace(/\/$/, '');
 
     return {
       imageUrl: `${publicApiUrl}/uploads/catalog/${file.filename}`,

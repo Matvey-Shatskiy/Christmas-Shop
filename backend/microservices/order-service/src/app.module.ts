@@ -25,7 +25,7 @@ dotenv.config({ path: path.resolve(process.cwd(), 'microservices/order-service/.
       password: process.env.DB_PASSWORD,
       database: process.env.DB_NAME,
       entities: [Order, OrderItem, CartItem],
-      synchronize: true,   
+      synchronize: true,
     }),
     OrderModule,
   ],

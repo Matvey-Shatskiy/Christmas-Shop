@@ -3,7 +3,6 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
 import { JwtAuthGuard } from '../../../libs/common/jwt/guards/jwt-auth.guard';
-import * as path from 'path';
 import { UsersController } from './users/users.controller';
 import { CatalogController } from './catalog/catalog.controller';
 import { OrdersController } from './orders/orders.controller';
@@ -70,4 +69,4 @@ import { OrdersController } from './orders/orders.controller';
   controllers: [UsersController, CatalogController, OrdersController],
   providers: [JwtAuthGuard],
 })
-export class AppModule { }
+export class AppModule {}

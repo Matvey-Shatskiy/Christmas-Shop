@@ -40,9 +40,7 @@ const imageExtensions: Record<string, string> = {
 @ApiTags('Users')
 @Controller('users')
 export class UsersController {
-  constructor(
-    @Inject('USER_SERVICE') private readonly userClient: ClientProxy,
-  ) { }
+  constructor(@Inject('USER_SERVICE') private readonly userClient: ClientProxy) {}
 
   @UseGuards(JwtAuthGuard)
   @Get('verify')
@@ -52,16 +50,14 @@ export class UsersController {
 
   @Get(':id')
   @ApiOperation({ summary: 'Get a user by ID' })
-  @ApiParam({ 
-    name: 'id', 
-    required: true, 
-    type: String, 
-    example: '00000000-0000-0000-0000-000000000001' 
+  @ApiParam({
+    name: 'id',
+    required: true,
+    type: String,
+    example: '00000000-0000-0000-0000-000000000001',
   })
   async getById(@Param('id') id: string) {
-    return await firstValueFrom(
-      this.userClient.send('user.get_by_id', { id }),
-    );
+    return await firstValueFrom(this.userClient.send('user.get_by_id', { id }));
   }
 
   @UseGuards(JwtAuthGuard)
@@ -121,12 +117,8 @@ export class UsersController {
       throw new BadRequestException('Name and a valid email are required');
     }
 
-    const publicApiUrl = (
-      process.env.PUBLIC_API_URL || 'http://localhost:3000'
-    ).replace(/\/$/, '');
-    const avatarUrl = file
-      ? `${publicApiUrl}/uploads/profile/${file.filename}`
-      : undefined;
+    const publicApiUrl = (process.env.PUBLIC_API_URL || 'http://localhost:3000').replace(/\/$/, '');
+    const avatarUrl = file ? `${publicApiUrl}/uploads/profile/${file.filename}` : undefined;
 
     return firstValueFrom(
       this.userClient.send('user.update_profile', {
@@ -152,9 +144,7 @@ export class UsersController {
     },
   })
   async register(@Body() createUserDto: { name: string; email: string; password: string }) {
-    return await firstValueFrom(
-      this.userClient.send('user.register', createUserDto),
-    );
+    return await firstValueFrom(this.userClient.send('user.register', createUserDto));
   }
 
   @Post('login')
@@ -171,9 +161,7 @@ export class UsersController {
   })
   async login(@Body() loginDto: { email: string; password: string }) {
     console.log(`Logging in user with email: ${loginDto.email}`);
-    return await firstValueFrom(
-      this.userClient.send('user.login', loginDto),
-    );
+    return await firstValueFrom(this.userClient.send('user.login', loginDto));
   }
 
   @UseGuards(JwtAuthGuard)
@@ -190,8 +178,6 @@ export class UsersController {
     },
   })
   async logout(@Body() logoutDto: { userId: string }) {
-    return await firstValueFrom(
-      this.userClient.send('user.logout', logoutDto),
-    );
+    return await firstValueFrom(this.userClient.send('user.logout', logoutDto));
   }
 }

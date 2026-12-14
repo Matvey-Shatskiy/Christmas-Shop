@@ -13,7 +13,7 @@ export class OrderItem {
   title: string;
 
   @Column({ type: 'decimal', precision: 10, scale: 2 })
-  price: number; 
+  price: number;
 
   @Column({ type: 'int' })
   quantity: number;

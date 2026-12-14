@@ -30,11 +30,8 @@ async function bootstrap() {
 
   const port = process.env.PORT || 3000;
 
-  app.use(
-    '/uploads',
-    express.static(join(process.cwd(), 'uploads')),
-  );
-  
+  app.use('/uploads', express.static(join(process.cwd(), 'uploads')));
+
   await app.listen(port);
 
   console.log(`Gateway is running on: http://localhost:${port}`);

@@ -10,7 +10,7 @@ export class OrderController {
   constructor(
     private readonly orderService: OrderService,
     private readonly cartService: CartService,
-  ) { }
+  ) {}
 
   @MessagePattern('order.create')
   async handleCreateOrder(@Payload() data: CreateOrder) {
@@ -28,23 +28,17 @@ export class OrderController {
   }
 
   @MessagePattern('cart.add_item')
-  async handleAddCartItem(
-    @Payload() data: AddUpdateItemDto,
-  ) {
+  async handleAddCartItem(@Payload() data: AddUpdateItemDto) {
     return this.cartService.addItem(data);
   }
 
   @MessagePattern('cart.update_item')
-  async handleUpdateCartItem(
-      @Payload() data: AddUpdateItemDto,
-    ) {
+  async handleUpdateCartItem(@Payload() data: AddUpdateItemDto) {
     return this.cartService.updateItem(data);
   }
 
   @MessagePattern('cart.remove_item')
-  async handleRemoveCartItem(
-    @Payload() data: { userId: string; productId: string },
-  ) {
+  async handleRemoveCartItem(@Payload() data: { userId: string; productId: string }) {
     return this.cartService.removeItem(data.userId, data.productId);
   }
 

@@ -40,9 +40,7 @@ export class RpcExceptionFilter implements ExceptionFilter {
       status = HttpStatus.INTERNAL_SERVER_ERROR;
     }
 
-    const body = typeof message === 'object'
-      ? message
-      : { statusCode: status, message };
+    const body = typeof message === 'object' ? message : { statusCode: status, message };
 
     response.status(status).json(body);
   }

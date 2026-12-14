@@ -6,15 +6,11 @@ import { User } from './user/users.entity';
 import { UsersModule } from './user/users.module';
 import * as path from 'path';
 
-
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: path.resolve(
-        process.cwd(),
-        'microservices/user-service/.env',
-      ),
+      envFilePath: path.resolve(process.cwd(), 'microservices/user-service/.env'),
     }),
 
     TypeOrmModule.forRoot({
@@ -33,4 +29,4 @@ import * as path from 'path';
   controllers: [UserController],
   providers: [],
 })
-export class AppModule { }
+export class AppModule {}

@@ -16,17 +16,18 @@ export class UsersService {
     @InjectRepository(User)
     private readonly userRepository: Repository<User>,
     private readonly jwtService: JwtService,
-  ) { }
+  ) {}
 
   async findById(id: string): Promise<User | null> {
     return this.userRepository.findOne({
-      where: { id }, select: {
+      where: { id },
+      select: {
         id: true,
         name: true,
         email: true,
         avatarUrl: true,
         status: true,
-      }
+      },
     });
   }
 

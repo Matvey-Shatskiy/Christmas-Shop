@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { ClientProxy, RpcException } from '@nestjs/microservices';
+import { ClientProxy } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
 
 export interface CatalogProduct {
@@ -15,7 +15,7 @@ export class CatalogService {
   constructor(
     @Inject('CATALOG_SERVICE')
     private readonly catalogClient: ClientProxy,
-  ) { }
+  ) {}
 
   async findByIds(ids: string[]): Promise<CatalogProduct[]> {
     if (ids.length === 0) {
@@ -23,10 +23,7 @@ export class CatalogService {
     }
 
     const products = await firstValueFrom(
-      this.catalogClient.send<CatalogProduct[]>(
-        'catalog.get_catalog_items_by_ids',
-        { ids },
-      ),
+      this.catalogClient.send<CatalogProduct[]>('catalog.get_catalog_items_by_ids', { ids }),
     );
 
     return products;

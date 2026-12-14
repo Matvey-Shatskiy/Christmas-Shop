@@ -8,11 +8,11 @@ export class CreateUsersTable1700000000000 implements MigrationInterface {
         columns: [
           {
             name: 'id',
-            type: 'uuid', 
+            type: 'uuid',
             isPrimary: true,
             isGenerated: true,
-            generationStrategy: 'uuid', 
-            default: 'gen_random_uuid()', 
+            generationStrategy: 'uuid',
+            default: 'gen_random_uuid()',
           },
           {
             name: 'name',
@@ -39,7 +39,7 @@ export class CreateUsersTable1700000000000 implements MigrationInterface {
             name: 'status',
             type: 'varchar',
             isNullable: false,
-          }
+          },
         ],
       }),
       true,

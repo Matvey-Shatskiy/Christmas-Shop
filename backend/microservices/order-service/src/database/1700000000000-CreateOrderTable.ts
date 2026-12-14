@@ -93,10 +93,8 @@ export class CreateOrderAndOrderItemsTables1700000000000 implements MigrationInt
 
   public async down(queryRunner: QueryRunner): Promise<void> {
     const table = await queryRunner.getTable('order_items');
-    const foreignKey = table?.foreignKeys.find(
-      (fk) => fk.columnNames.indexOf('order_id') !== -1,
-    );
-    
+    const foreignKey = table?.foreignKeys.find((fk) => fk.columnNames.indexOf('order_id') !== -1);
+
     if (foreignKey) {
       await queryRunner.dropForeignKey('order_items', foreignKey);
     }

@@ -19,9 +19,7 @@ export class CartService {
       where: { userId: userId },
       order: { id: 'ASC' },
     });
-    const productsById = await this.catalogService.findByIds(
-      items.map((item) => item.productId),
-    );
+    const productsById = await this.catalogService.findByIds(items.map((item) => item.productId));
     const productMap = new Map(productsById.map((product) => [product.id, product]));
 
     return items.map((item) => {
@@ -44,10 +42,10 @@ export class CartService {
 
   async addItem(data: AddUpdateItemDto) {
     const { userId, productId, quantity } = data;
-    await this.cartRepository.upsert(
-      { userId: userId, productId: productId, quantity },
-      ['userId', 'productId'],
-    );
+    await this.cartRepository.upsert({ userId: userId, productId: productId, quantity }, [
+      'userId',
+      'productId',
+    ]);
     return this.getCart(userId);
   }
 

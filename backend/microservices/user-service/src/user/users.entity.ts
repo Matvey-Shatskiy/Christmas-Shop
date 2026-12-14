@@ -13,7 +13,7 @@ export class User {
 
   @Column({ name: 'name', type: 'varchar' })
   name: string;
-  
+
   @Column({ name: 'avatar_url', type: 'varchar', nullable: true })
   avatarUrl: string | null;
 

@@ -8,11 +8,11 @@ export class CreateCatalogTable1700000000000 implements MigrationInterface {
         columns: [
           {
             name: 'id',
-            type: 'uuid', 
+            type: 'uuid',
             isPrimary: true,
             isGenerated: true,
-            generationStrategy: 'uuid', 
-            default: 'gen_random_uuid()', 
+            generationStrategy: 'uuid',
+            default: 'gen_random_uuid()',
           },
           {
             name: 'title',
@@ -46,7 +46,7 @@ export class CreateCatalogTable1700000000000 implements MigrationInterface {
             name: 'quantity',
             type: 'int',
             isNullable: false,
-          }
+          },
         ],
       }),
       true,

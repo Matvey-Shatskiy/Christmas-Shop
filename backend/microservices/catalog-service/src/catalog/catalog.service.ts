@@ -12,7 +12,7 @@ export class CatalogService {
   constructor(
     @InjectRepository(Catalog)
     private readonly catalogRepository: Repository<Catalog>,
-  ) { }
+  ) {}
 
   private sortByUtil(sortBy: string | undefined): [field: string, order: SortType] {
     let field = 'catalog.created_at';
@@ -45,7 +45,7 @@ export class CatalogService {
       case 'default':
         break;
     }
-    return [field, order]
+    return [field, order];
   }
 
   async createCatalogItem(catalogData: Partial<Catalog>): Promise<Catalog> {
@@ -54,16 +54,14 @@ export class CatalogService {
   }
 
   async getCatalogItemForPreviewById(id: string): Promise<Partial<Catalog> | null> {
-    return this.catalogRepository.findOne(
-      {
-        where: { id },
-        select: {
-          title: true,
-          cost: true,
-          imageUrl: true,
-        },
-      }
-    );
+    return this.catalogRepository.findOne({
+      where: { id },
+      select: {
+        title: true,
+        cost: true,
+        imageUrl: true,
+      },
+    });
   }
 
   async getCatalogItemsByUserId(userId: string): Promise<Catalog[]> {
@@ -73,33 +71,18 @@ export class CatalogService {
   }
 
   async getAllCatalogItemsForPreview(
-    data: CatalogListFiltersDto
+    data: CatalogListFiltersDto,
   ): Promise<PaginatedCatalogListDto> {
-    const {
-      page,
-      limit,
-      search,
-      minPrice,
-      maxPrice,
-      category,
-      createdBy,
-      isHot,
-      sortBy
-    } = data;
-    const currentPage =
-      Number.isInteger(page) && page > 0
-        ? page
-        : 1;
-    const pageSize =
-      Number.isInteger(limit) && limit > 0
-        ? Math.min(limit, 1001)
-        : 30;
+    const { page, limit, search, minPrice, maxPrice, category, createdBy, isHot, sortBy } = data;
+    const currentPage = Number.isInteger(page) && page > 0 ? page : 1;
+    const pageSize = Number.isInteger(limit) && limit > 0 ? Math.min(limit, 1001) : 30;
 
     const isHotParam = isHot === 'true' ? true : false;
 
     const categories = Array.isArray(category) ? category : category ? [category] : [];
 
-    const qb = this.catalogRepository.createQueryBuilder('catalog')
+    const qb = this.catalogRepository
+      .createQueryBuilder('catalog')
       .select([
         'catalog.id',
         'catalog.title',
@@ -109,7 +92,7 @@ export class CatalogService {
         'catalog.quantity',
         'catalog.category',
         'catalog.createdBy',
-      ])
+      ]);
 
     if (isHotParam) {
       qb.andWhere('catalog.quantity <= 10 and catalog.quantity > 0');
@@ -183,9 +166,7 @@ export class CatalogService {
     return true;
   }
 
-  async updateQuantities(
-    data: UpdateQuantity
-  ): Promise<{ success: true }> {
+  async updateQuantities(data: UpdateQuantity): Promise<{ success: true }> {
     const updatePromises = data.items.map(async (item) => {
       const catalogItem = await this.catalogRepository.findOne({
         where: { id: item.itemId },

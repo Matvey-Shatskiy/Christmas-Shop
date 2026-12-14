@@ -25,9 +25,7 @@ interface AuthenticatedRequest {
 @ApiTags('Orders')
 @Controller()
 export class OrdersController {
-  constructor(
-    @Inject('ORDER_SERVICE') private readonly orderClient: ClientProxy,
-  ) {}
+  constructor(@Inject('ORDER_SERVICE') private readonly orderClient: ClientProxy) {}
 
   @Post('orders')
   @UseGuards(JwtAuthGuard)
@@ -52,10 +50,7 @@ export class OrdersController {
       },
     },
   })
-  async createOrder(
-    @Body() createOrderDto: CreateOrderDto,
-    @Req() request: AuthenticatedRequest,
-  ) {
+  async createOrder(@Body() createOrderDto: CreateOrderDto, @Req() request: AuthenticatedRequest) {
     const userId = this.getAuthenticatedUserId(request);
     return await firstValueFrom(
       this.orderClient.send('order.create', {
@@ -69,7 +64,12 @@ export class OrdersController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Get all orders for a user' })
-  @ApiParam({ name: 'userId', required: true, type: String, example: '00000000-0000-0000-0000-000000000001' })
+  @ApiParam({
+    name: 'userId',
+    required: true,
+    type: String,
+    example: '00000000-0000-0000-0000-000000000001',
+  })
   async getAllOrdersByUserId(
     @Param('userId') userId: string,
     @Req() request: AuthenticatedRequest,
@@ -100,7 +100,7 @@ export class OrdersController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Add or set a product in the authenticated user cart' })
-  async addCartItem( 
+  async addCartItem(
     @Body() body: { productId: string; quantity: number },
     @Req() request: AuthenticatedRequest,
   ) {
