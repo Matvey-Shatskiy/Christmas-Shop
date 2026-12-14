@@ -1,9 +1,9 @@
 export class CreateOrderItemDto {
-  item_id: string;
+  itemId: string;
   quantity: number;
 }
 
 export class CreateOrderDto {
-  user_id: string;
+  userId: string;
   items: CreateOrderItemDto[];
 }

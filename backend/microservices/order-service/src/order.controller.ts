@@ -1,18 +1,19 @@
 import { Controller } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { OrderService } from './order/order.service';
-import { CreateOrderCommand } from './order/dto/create-order-command.dto';
+import { CreateOrder } from './order/dto/create-order.dto';
 import { CartService } from './order/cart.service';
+import { AddUpdateItemDto } from './order/dto/add-update-item.dto';
 
 @Controller()
 export class OrderController {
   constructor(
     private readonly orderService: OrderService,
     private readonly cartService: CartService,
-  ) {}
+  ) { }
 
   @MessagePattern('order.create')
-  async handleCreateOrder(@Payload() data: CreateOrderCommand) {
+  async handleCreateOrder(@Payload() data: CreateOrder) {
     return this.orderService.createOrder(data);
   }
 
@@ -22,41 +23,33 @@ export class OrderController {
   }
 
   @MessagePattern('cart.get')
-  async handleGetCart(@Payload() data: { user_id: string }) {
-    return this.cartService.getCart(data.user_id);
+  async handleGetCart(@Payload() data: { userId: string }) {
+    return this.cartService.getCart(data.userId);
   }
 
   @MessagePattern('cart.add_item')
   async handleAddCartItem(
-    @Payload() data: { user_id: string; product_id: string; quantity: number },
+    @Payload() data: AddUpdateItemDto,
   ) {
-    return this.cartService.addItem(
-      data.user_id,
-      data.product_id,
-      data.quantity,
-    );
+    return this.cartService.addItem(data);
   }
 
   @MessagePattern('cart.update_item')
   async handleUpdateCartItem(
-    @Payload() data: { user_id: string; product_id: string; quantity: number },
-  ) {
-    return this.cartService.updateItem(
-      data.user_id,
-      data.product_id,
-      data.quantity,
-    );
+      @Payload() data: AddUpdateItemDto,
+    ) {
+    return this.cartService.updateItem(data);
   }
 
   @MessagePattern('cart.remove_item')
   async handleRemoveCartItem(
-    @Payload() data: { user_id: string; product_id: string },
+    @Payload() data: { userId: string; productId: string },
   ) {
-    return this.cartService.removeItem(data.user_id, data.product_id);
+    return this.cartService.removeItem(data.userId, data.productId);
   }
 
   @MessagePattern('cart.clear')
-  async handleClearCart(@Payload() data: { user_id: string }) {
-    return this.cartService.clearCart(data.user_id);
+  async handleClearCart(@Payload() data: { userId: string }) {
+    return this.cartService.clearCart(data.userId);
   }
 }

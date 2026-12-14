@@ -60,7 +60,7 @@ export class OrdersController {
     return await firstValueFrom(
       this.orderClient.send('order.create', {
         ...createOrderDto,
-        user_id: userId,
+        userId,
       }),
     );
   }
@@ -91,7 +91,7 @@ export class OrdersController {
   async getCart(@Req() request: AuthenticatedRequest) {
     return await firstValueFrom(
       this.orderClient.send('cart.get', {
-        user_id: this.getAuthenticatedUserId(request),
+        userId: this.getAuthenticatedUserId(request),
       }),
     );
   }
@@ -100,14 +100,14 @@ export class OrdersController {
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Add or set a product in the authenticated user cart' })
-  async addCartItem(
+  async addCartItem( 
     @Body() body: { productId: string; quantity: number },
     @Req() request: AuthenticatedRequest,
   ) {
     return await firstValueFrom(
       this.orderClient.send('cart.add_item', {
-        user_id: this.getAuthenticatedUserId(request),
-        product_id: body?.productId,
+        userId: this.getAuthenticatedUserId(request),
+        productId: body?.productId,
         quantity: body?.quantity,
       }),
     );
@@ -124,8 +124,8 @@ export class OrdersController {
   ) {
     return await firstValueFrom(
       this.orderClient.send('cart.update_item', {
-        user_id: this.getAuthenticatedUserId(request),
-        product_id: productId,
+        userId: this.getAuthenticatedUserId(request),
+        productId: productId,
         quantity: body?.quantity,
       }),
     );
@@ -141,8 +141,8 @@ export class OrdersController {
   ) {
     return await firstValueFrom(
       this.orderClient.send('cart.remove_item', {
-        user_id: this.getAuthenticatedUserId(request),
-        product_id: productId,
+        userId: this.getAuthenticatedUserId(request),
+        productId: productId,
       }),
     );
   }
@@ -154,7 +154,7 @@ export class OrdersController {
   async clearCart(@Req() request: AuthenticatedRequest) {
     return await firstValueFrom(
       this.orderClient.send('cart.clear', {
-        user_id: this.getAuthenticatedUserId(request),
+        userId: this.getAuthenticatedUserId(request),
       }),
     );
   }

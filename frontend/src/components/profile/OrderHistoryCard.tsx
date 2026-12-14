@@ -49,7 +49,7 @@ export default function OrderHistoryCard({ orders, getOrderTotal }: OrderHistory
                         </Typography>
                         <Typography
                             color="text.secondary">
-                            {new Date(order.created_at).toLocaleDateString()}
+                            {new Date(order.createdAt).toLocaleDateString()}
                         </Typography>
                     </Box>
 
@@ -66,7 +66,7 @@ export default function OrderHistoryCard({ orders, getOrderTotal }: OrderHistory
                         {order.items.map((item) => (
                             <Box
                                 component="li"
-                                key={item.item_id}
+                                key={item.itemId}
                                 sx={{
                                     direction: "row",
                                     justifyContent: "space-between",

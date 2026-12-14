@@ -51,7 +51,7 @@ export default function CartPage() {
       await createOrder({
         items: cartItems.flatMap((item) =>
           item.product
-            ? [{ item_id: item.product.id, quantity: item.quantity }]
+            ? [{ itemId: item.product.id, quantity: item.quantity }]
             : [],
         ),
       }).unwrap();

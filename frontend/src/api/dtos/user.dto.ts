@@ -3,7 +3,7 @@ export interface IUser {
   name: string;
   email: string;
   avatarUrl?: string | null;
-  jwt_token?: string | null;
+  jwtToken?: string | null;
   status: string;
 }
 

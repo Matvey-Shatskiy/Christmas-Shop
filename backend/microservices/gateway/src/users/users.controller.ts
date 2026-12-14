@@ -6,7 +6,6 @@ import {
   Put,
   Body,
   Param,
-  Query,
   Inject,
   UseGuards,
   Req,
@@ -28,7 +27,6 @@ import {
   ApiConsumes,
   ApiOperation,
   ApiParam,
-  ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
 
@@ -52,19 +50,14 @@ export class UsersController {
     return { valid: true, user: request.user };
   }
 
-  @Get()
-  @ApiOperation({ summary: 'Get users filtered by email or name' })
-  @ApiQuery({ name: 'email', required: false })
-  @ApiQuery({ name: 'name', required: false })
-  async getAllUsersWithFilter(@Query() query: { email?: string; name?: string }) {
-    return await firstValueFrom(
-      this.userClient.send('user.get_all_users_with_filter', query),
-    );
-  }
-
   @Get(':id')
   @ApiOperation({ summary: 'Get a user by ID' })
-  @ApiParam({ name: 'id', required: true, type: String, example: '00000000-0000-0000-0000-000000000001' })
+  @ApiParam({ 
+    name: 'id', 
+    required: true, 
+    type: String, 
+    example: '00000000-0000-0000-0000-000000000001' 
+  })
   async getById(@Param('id') id: string) {
     return await firstValueFrom(
       this.userClient.send('user.get_by_id', { id }),

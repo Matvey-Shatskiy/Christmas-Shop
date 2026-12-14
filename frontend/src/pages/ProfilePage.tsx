@@ -51,6 +51,7 @@ export default function ProfilePage() {
     maxPrice: 2000,
     sortBy: 'default',
     category: [],
+    createdBy: userId,
   });
 
   const {
@@ -206,7 +207,6 @@ export default function ProfilePage() {
                     onOpen={() => {
                       setCurrentItem(item);
                       setIsModalOpen(true);
-                      console.log('Opening modal for item:', item);
                     }}
                   />)
                 )

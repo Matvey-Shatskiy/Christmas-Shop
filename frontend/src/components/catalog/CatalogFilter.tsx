@@ -17,6 +17,7 @@ export interface CatalogFilterValues {
     maxPrice: number;
     sortBy: CatalogSortOption;
     category: string[];
+    createdBy?: string;
 }
 
 interface CatalogFiltersProps {

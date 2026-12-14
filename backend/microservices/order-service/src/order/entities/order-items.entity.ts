@@ -6,8 +6,8 @@ export class OrderItem {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ type: 'uuid' })
-  item_id: string;
+  @Column({ name: 'item_id', type: 'uuid' })
+  itemId: string;
 
   @Column({ type: 'varchar' })
   title: string;
@@ -22,9 +22,9 @@ export class OrderItem {
   @JoinColumn({ name: 'order_id' })
   order: Order;
 
-  @Column({ type: 'varchar', nullable: true })
-  image_url: string | null;
+  @Column({ name: 'image_url', type: 'varchar', nullable: true })
+  imageUrl: string | null;
 
-  @Column({ type: 'uuid' })
-  order_id: string;
+  @Column({ name: 'order_id', type: 'uuid' })
+  orderId: string;
 }

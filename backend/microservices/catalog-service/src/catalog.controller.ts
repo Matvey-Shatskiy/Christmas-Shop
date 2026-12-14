@@ -2,6 +2,8 @@ import { Controller } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { CatalogService } from './catalog/catalog.service';
 import { Catalog } from './catalog/catalog.entity';
+import { CatalogListFiltersDto } from './dto/catalog-list-filters.dto';
+import { UpdateQuantity } from './dto/update-quantity.dto';
 
 @Controller()
 export class CatalogController {
@@ -11,27 +13,9 @@ export class CatalogController {
 
   @MessagePattern('catalog.get_all_catalog_items_for_preview')
   async handleGetAllCatalogItemsForPreview(
-    @Payload() data: {
-      page?: number;
-      limit?: number;
-      search?: string;
-      isHot?: string;
-      minPrice?: number;
-      maxPrice?: number;
-      sortBy?: string;
-      category?: string[];
-    }
+    @Payload() data: CatalogListFiltersDto
   ) {
-    return this.catalogService.getAllCatalogItemsForPreview(
-      data?.page,
-      data?.limit,
-      data?.search,
-      data?.isHot,
-      data?.minPrice,
-      data?.maxPrice,
-      data?.sortBy,
-      data?.category
-    );
+    return this.catalogService.getAllCatalogItemsForPreview(data);
   }
 
   @MessagePattern('catalog.get_catalog_item_for_preview_by_id')
@@ -70,10 +54,8 @@ export class CatalogController {
   }
 
   @MessagePattern('catalog.update_quantity_by_id')
-  async handleUpdateQuantityById(@Payload() data: {
-    items: Array<{ item_id: string; quantity: number }>;
-  },
+  async handleUpdateQuantityById(@Payload() data: UpdateQuantity,
   ) {
-    return this.catalogService.updateQuantities(data.items);
+    return this.catalogService.updateQuantities(data);
   }
 }

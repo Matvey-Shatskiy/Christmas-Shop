@@ -175,7 +175,7 @@ export default function CatalogPage() {
                       addItem(product.id, quantity)
                     }
                     onOpen={setSelectedItem}
-                  /> 
+                  />
                 );
               }))}
           </Box>

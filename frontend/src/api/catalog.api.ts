@@ -32,10 +32,11 @@ export const catalogApi = createApi({
         minPrice: number;
         maxPrice: number;
         sortBy: string;
+        createdBy?: string;
         category?: string[];
       }
     >({
-      query: ({ page, limit, search, isHot, minPrice, maxPrice, sortBy, category }) => {
+      query: ({ page, limit, search, isHot, minPrice, maxPrice, sortBy, createdBy, category }) => {
         const params = new URLSearchParams({
           page: String(page),
           limit: String(limit),
@@ -44,6 +45,7 @@ export const catalogApi = createApi({
           minPrice: String(minPrice),
           maxPrice: String(maxPrice),
           sortBy,
+          createdBy: String(createdBy ?? ''),
         });
 
         category?.forEach((cat) => params.append('category', cat));
@@ -93,7 +95,6 @@ export const catalogApi = createApi({
       query: (file) => {
         const body = new FormData();
         body.append('file', file);
-
         return {
           url: '/catalog/upload',
           method: 'POST',
@@ -102,7 +103,7 @@ export const catalogApi = createApi({
       },
     }),
 
-    updateItemById: builder.mutation<CatalogItemDto, UpdateCatalogItemDto >({
+    updateItemById: builder.mutation<CatalogItemDto, UpdateCatalogItemDto>({
       query: ({ id, ...updateData }) => ({
         url: `/catalog/${id}`,
         method: 'PUT',

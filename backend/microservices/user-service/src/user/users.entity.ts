@@ -5,20 +5,20 @@ export class User {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ type: 'varchar', unique: true })
+  @Column({ name: 'email', type: 'varchar', unique: true })
   email: string;
 
-  @Column({ type: 'varchar' })
-  password_hash: string;
+  @Column({ name: 'password_hash', type: 'varchar' })
+  passwordHash: string;
 
-  @Column({ type: 'varchar' })
+  @Column({ name: 'name', type: 'varchar' })
   name: string;
   
   @Column({ name: 'avatar_url', type: 'varchar', nullable: true })
-  avatar_url: string | null;
+  avatarUrl: string | null;
 
-  @Column({ type: 'varchar', nullable: true })
-  jwt_token: string | null;
+  @Column({ name: 'jwt_token', type: 'varchar', nullable: true })
+  jwtToken: string | null;
 
   @Column({ type: 'varchar' })
   status: string;

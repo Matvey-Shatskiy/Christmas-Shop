@@ -1,6 +1,9 @@
 import { Controller } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
 import { UsersService } from './user/users.service';
+import { RegisterUserDto } from './dto/register-user.dto';
+import { LoginUserDto } from './dto/login-user.dto';
+import { UpdateUserDto } from './dto/update-user.dto';
 
 @Controller()
 export class UserController {
@@ -12,13 +15,13 @@ export class UserController {
   }
 
   @MessagePattern('user.register')
-  async handleRegister(@Payload() data: { name: string; email: string; password: string; status: string }) {
-    return this.usersService.registerUser(data.name, data.email, data.password, data.status);
+  async handleRegister(@Payload() data: RegisterUserDto) {
+    return this.usersService.registerUser(data);
   }
 
   @MessagePattern('user.login')
-  async handleLogin(@Payload() data: { email: string; password: string }) {
-    return this.usersService.loginUser(data.email, data.password);
+  async handleLogin(@Payload() data: LoginUserDto) {
+    return this.usersService.loginUser(data);
   }
 
   @MessagePattern('user.logout')
@@ -29,13 +32,8 @@ export class UserController {
 
   @MessagePattern('user.update_profile')
   async handleUpdateProfile(
-    @Payload() data: { id: string; name: string; email: string; avatarUrl?: string },
+    @Payload() data: UpdateUserDto,
   ) {
-    return this.usersService.updateProfile(
-      data.id,
-      data.name,
-      data.email,
-      data.avatarUrl,
-    );
+    return this.usersService.updateProfile(data);
   }
 }

@@ -196,6 +196,7 @@ export default function AddUpdateItemsModal({ isOpen, currentItem, onClose }: Ad
                         />
 
                         <Input
+                            multiline
                             label="Description"
                             onChange={(event) => handleInputChange('description', event.target.value)}
                             value={value.description}

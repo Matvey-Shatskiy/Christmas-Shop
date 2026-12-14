@@ -68,8 +68,8 @@ export const userApi = createApi({
       async onQueryStarted(_, { queryFulfilled }) {
         try {
           const { data } = await queryFulfilled;
-          if (data && data.jwt_token) {
-            localStorage.setItem('token', data.jwt_token);
+          if (data && data.jwtToken) {
+            localStorage.setItem('token', data.jwtToken);
           }
           if (data?.id) {
             localStorage.setItem('userId', data.id);

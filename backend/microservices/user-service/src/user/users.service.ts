@@ -5,6 +5,10 @@ import { PasswordUtils } from '../../../../libs/common/hash/password.utils';
 import { Injectable } from '@nestjs/common';
 import { RpcException } from '@nestjs/microservices';
 import { JwtService } from '@nestjs/jwt';
+import { UserDto } from '../dto/user.dto';
+import { RegisterUserDto } from '../dto/register-user.dto';
+import { LoginUserDto } from '../dto/login-user.dto';
+import { UpdateUserDto } from '../dto/update-user.dto';
 
 @Injectable()
 export class UsersService {
@@ -15,18 +19,20 @@ export class UsersService {
   ) { }
 
   async findById(id: string): Promise<User | null> {
-    return this.userRepository.findOne({ where: { id }, select : {
-      id: true,
-      name: true,
-      email: true,
-      avatar_url: true,
-      status: true,
-    } });
+    return this.userRepository.findOne({
+      where: { id }, select: {
+        id: true,
+        name: true,
+        email: true,
+        avatarUrl: true,
+        status: true,
+      }
+    });
   }
 
-  async registerUser(name: string, email: string, password: string, status: string): Promise<User> {
-    console.log(`Registering user with name: ${name}, email: ${email}`);
-    const password_hash = await PasswordUtils.hashPassword(password);
+  async registerUser(data: RegisterUserDto): Promise<User> {
+    const { name, email, password, status } = data;
+    const passwordHash = await PasswordUtils.hashPassword(password);
     try {
       const existingUser = await this.userRepository.findOne({ where: { email } });
       if (existingUser) {
@@ -39,11 +45,12 @@ export class UsersService {
       console.error('Error occurred while registering user:', error);
       throw error;
     }
-    const user = this.userRepository.create({ name, email, password_hash, status });
+    const user = this.userRepository.create({ name, email, passwordHash: passwordHash, status });
     return this.userRepository.save(user);
   }
 
-  async loginUser(email: string, password: string): Promise<User> {
+  async loginUser(data: LoginUserDto): Promise<User> {
+    const { email, password } = data;
     const user = await this.userRepository.findOne({ where: { email } });
     if (!user) {
       throw new RpcException({
@@ -52,7 +59,7 @@ export class UsersService {
       });
     }
 
-    const isPasswordValid = await PasswordUtils.comparePasswords(password, user.password_hash);
+    const isPasswordValid = await PasswordUtils.comparePasswords(password, user.passwordHash);
     if (!isPasswordValid) {
       throw new RpcException({
         statusCode: 401,
@@ -65,7 +72,7 @@ export class UsersService {
       email: user.email,
       name: user.name,
     });
-    user.jwt_token = jwtToken;
+    user.jwtToken = jwtToken;
     await this.userRepository.save(user);
 
     return user;
@@ -74,17 +81,13 @@ export class UsersService {
   async logoutUser(userId: string): Promise<void> {
     const user = await this.userRepository.findOne({ where: { id: userId } });
     if (user) {
-      user.jwt_token = null;
+      user.jwtToken = null;
       await this.userRepository.save(user);
     }
   }
-  
-  async updateProfile(
-    id: string,
-    name: string,
-    email: string,
-    avatarUrl?: string,
-  ): Promise<Pick<User, 'id' | 'name' | 'email' | 'avatar_url' | 'status'>> {
+
+  async updateProfile(data: UpdateUserDto): Promise<UserDto> {
+    const { id, name, email, avatarUrl } = data;
     const user = await this.userRepository.findOne({ where: { id } });
     if (!user) {
       throw new RpcException({
@@ -104,7 +107,7 @@ export class UsersService {
     user.name = name;
     user.email = email;
     if (avatarUrl) {
-      user.avatar_url = avatarUrl;
+      user.avatarUrl = avatarUrl;
     }
 
     const updatedUser = await this.userRepository.save(user);
@@ -112,7 +115,7 @@ export class UsersService {
       id: updatedUser.id,
       name: updatedUser.name,
       email: updatedUser.email,
-      avatar_url: updatedUser.avatar_url,
+      avatarUrl: updatedUser.avatarUrl,
       status: updatedUser.status,
     };
   }

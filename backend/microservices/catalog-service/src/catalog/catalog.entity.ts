@@ -5,27 +5,27 @@ export class Catalog {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ type: 'varchar' })
+  @Column({ name: 'title', type: 'varchar' })
   title: string;
 
-  @Column({ type: 'decimal', precision: 10, scale: 2 })
+  @Column({ name: 'cost', type: 'decimal', precision: 10, scale: 2 })
   cost: number;
 
-  @Column({ type: 'varchar' })
+  @Column({ name: 'description', type: 'varchar' })
   description: string;
 
-  @Column({ type: 'varchar', nullable: true })
-  image_url: string | null;
+  @Column({ name: 'image_url', type: 'varchar', nullable: true })
+  imageUrl: string | null;
 
-  @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
-  created_at: Date;
+  @Column({ name: 'created_at', type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
+  createdAt: Date;
 
   @Column({ type: 'int' })
   quantity: number;
 
-  @Column({ type: 'varchar'})
+  @Column({ type: 'varchar' })
   category: string;
 
-  @Column({ type: 'varchar'})
-  created_by: string;
+  @Column({ name: 'created_by', type: 'varchar' })
+  createdBy: string;
 }

@@ -7,7 +7,7 @@ import { OrderItem } from './entities/order-items.entity';
 import { CartItem } from './entities/cart-item.entity';
 import { OrderService } from './order.service';
 import { CartService } from './cart.service';
-import { CatalogLookupService } from './catalog-lookup.service';
+import { CatalogService } from './catalog.service';
 
 @Module({
   imports: [
@@ -26,7 +26,7 @@ import { CatalogLookupService } from './catalog-lookup.service';
       },
     ]),
   ],
-  providers: [OrderService, CartService, CatalogLookupService],
+  providers: [OrderService, CartService, CatalogService],
   exports: [OrderService, CartService],
 })
 export class OrderModule {}

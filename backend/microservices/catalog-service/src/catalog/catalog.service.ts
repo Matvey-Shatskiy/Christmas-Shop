@@ -3,6 +3,9 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository } from 'typeorm';
 import { Catalog } from './catalog.entity';
 import type { SortType } from './types/SortType';
+import { PaginatedCatalogListDto } from '../dto/paginated-catalog-list.dto';
+import { CatalogListFiltersDto } from '../dto/catalog-list-filters.dto';
+import { UpdateQuantity } from '../dto/update-quantity.dto';
 
 @Injectable()
 export class CatalogService {
@@ -57,7 +60,7 @@ export class CatalogService {
         select: {
           title: true,
           cost: true,
-          image_url: true,
+          imageUrl: true,
         },
       }
     );
@@ -65,25 +68,24 @@ export class CatalogService {
 
   async getCatalogItemsByUserId(userId: string): Promise<Catalog[]> {
     return this.catalogRepository.find({
-      where: { created_by: userId },
+      where: { createdBy: userId },
     });
   }
 
   async getAllCatalogItemsForPreview(
-    page: number,
-    limit: number,
-    search?: string,
-    isHot?: string,
-    minPrice?: number,
-    maxPrice?: number,
-    sortBy?: string,
-    category?: string[],
-  ): Promise<{
-    items: Partial<Catalog>[];
-    totalItems: number;
-    totalPages: number;
-    currentPage: number;
-  }> {
+    data: CatalogListFiltersDto
+  ): Promise<PaginatedCatalogListDto> {
+    const {
+      page,
+      limit,
+      search,
+      minPrice,
+      maxPrice,
+      category,
+      createdBy,
+      isHot,
+      sortBy
+    } = data;
     const currentPage =
       Number.isInteger(page) && page > 0
         ? page
@@ -102,13 +104,12 @@ export class CatalogService {
         'catalog.id',
         'catalog.title',
         'catalog.cost',
-        'catalog.image_url',
+        'catalog.description',
+        'catalog.imageUrl',
         'catalog.quantity',
         'catalog.category',
-        'catalog.created_by',
+        'catalog.createdBy',
       ])
-
-    console.log('isHot:', isHot);
 
     if (isHotParam) {
       qb.andWhere('catalog.quantity <= 10 and catalog.quantity > 0');
@@ -130,8 +131,11 @@ export class CatalogService {
       qb.andWhere('catalog.category IN (:...categories)', { categories });
     }
 
+    if (createdBy) {
+      qb.andWhere('catalog.createdBy = :createdBy', { createdBy });
+    }
+
     const [field, order] = this.sortByUtil(sortBy);
-    console.log('Sorting by:', field, order);
 
     qb.orderBy(field, order)
       .skip((currentPage - 1) * pageSize)
@@ -180,15 +184,15 @@ export class CatalogService {
   }
 
   async updateQuantities(
-    items: Array<{ item_id: string; quantity: number }>,
+    data: UpdateQuantity
   ): Promise<{ success: true }> {
-    const updatePromises = items.map(async (item) => {
+    const updatePromises = data.items.map(async (item) => {
       const catalogItem = await this.catalogRepository.findOne({
-        where: { id: item.item_id },
+        where: { id: item.itemId },
       });
 
       if (!catalogItem) {
-        throw new Error(`Catalog item with ID ${item.item_id} not found.`);
+        throw new Error(`Catalog item with ID ${item.itemId} not found.`);
       }
 
       catalogItem.quantity = item.quantity;

@@ -3,34 +3,31 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { RpcException } from '@nestjs/microservices';
 import { Repository } from 'typeorm';
 import { CartItem } from './entities/cart-item.entity';
-import { CatalogLookupService } from './catalog-lookup.service';
-
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const MAX_QUANTITY = 2147483647;
+import { CatalogService } from './catalog.service';
+import { AddUpdateItemDto } from './dto/add-update-item.dto';
 
 @Injectable()
 export class CartService {
   constructor(
     @InjectRepository(CartItem)
     private readonly cartRepository: Repository<CartItem>,
-    private readonly catalogLookup: CatalogLookupService,
+    private readonly catalogService: CatalogService,
   ) {}
 
   async getCart(userId: string) {
-    this.validateUuid(userId, 'user ID');
     const items = await this.cartRepository.find({
-      where: { user_id: userId },
+      where: { userId: userId },
       order: { id: 'ASC' },
     });
-    const productsById = await this.catalogLookup.findByIds(
-      items.map((item) => item.product_id),
+    const productsById = await this.catalogService.findByIds(
+      items.map((item) => item.productId),
     );
     const productMap = new Map(productsById.map((product) => [product.id, product]));
 
     return items.map((item) => {
-      const product = productMap.get(item.product_id);
+      const product = productMap.get(item.productId);
       return {
-        productId: item.product_id,
+        productId: item.productId,
         quantity: item.quantity,
         product: product
           ? {
@@ -45,21 +42,19 @@ export class CartService {
     });
   }
 
-  async addItem(userId: string, productId: string, quantity: number) {
-    this.validateItem(userId, productId, quantity);
-    await this.catalogLookup.requireByIds([productId]);
+  async addItem(data: AddUpdateItemDto) {
+    const { userId, productId, quantity } = data;
     await this.cartRepository.upsert(
-      { user_id: userId, product_id: productId, quantity },
-      ['user_id', 'product_id'],
+      { userId: userId, productId: productId, quantity },
+      ['userId', 'productId'],
     );
     return this.getCart(userId);
   }
 
-  async updateItem(userId: string, productId: string, quantity: number) {
-    this.validateItem(userId, productId, quantity);
-    await this.catalogLookup.requireByIds([productId]);
+  async updateItem(data: AddUpdateItemDto) {
+    const { userId, productId, quantity } = data;
     const result = await this.cartRepository.update(
-      { user_id: userId, product_id: productId },
+      { userId: userId, productId: productId },
       { quantity },
     );
     if (!result.affected) {
@@ -72,35 +67,12 @@ export class CartService {
   }
 
   async removeItem(userId: string, productId: string) {
-    this.validateUuid(userId, 'user ID');
-    this.validateUuid(productId, 'product ID');
-    await this.cartRepository.delete({ user_id: userId, product_id: productId });
+    await this.cartRepository.delete({ userId: userId, productId: productId });
     return this.getCart(userId);
   }
 
   async clearCart(userId: string) {
-    this.validateUuid(userId, 'user ID');
-    await this.cartRepository.delete({ user_id: userId });
+    await this.cartRepository.delete({ userId: userId });
     return [];
-  }
-
-  private validateItem(userId: string, productId: string, quantity: number): void {
-    this.validateUuid(userId, 'user ID');
-    this.validateUuid(productId, 'product ID');
-    if (!Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QUANTITY) {
-      throw new RpcException({
-        statusCode: 400,
-        message: 'Quantity must be a positive 32-bit integer.',
-      });
-    }
-  }
-
-  private validateUuid(value: string, label: string): void {
-    if (typeof value !== 'string' || !UUID_PATTERN.test(value)) {
-      throw new RpcException({
-        statusCode: 400,
-        message: `A valid ${label} is required.`,
-      });
-    }
   }
 }
