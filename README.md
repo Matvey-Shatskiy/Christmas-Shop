@@ -3,13 +3,13 @@
 
    
 
-   > ![Registration Page](docs\images\Register.png)
+   > ![Registration Page](docs/images/Register.png)
    >
    > 
    >
    > 
    >
-   > ![Catalog Page](docs\images\Catalog.png)
+   > ![Catalog Page](docs/images/Catalog.png)
    ## Contents
    - [Features](#features)
    - [Architecture](#architecture)
@@ -35,7 +35,7 @@
    - Edit or delete listings from the profile.
    - View order history and manage listings through the profile tabs.
    Catalog image uploads accept JPEG, PNG, WebP, and HEIF files up to 5 MB. Uploaded files are served by the API gateway from its `uploads` directory.
-   > ![Item information](docs\images\Item_information.png)
+   > ![Item information](docs/images/Item_information.png)
    ## Architecture
    ```mermaid
    flowchart LR
@@ -105,13 +105,13 @@
    The current checkout creates an order record; payment processing and delivery management are not part of the implemented flow.
    > 
    >
-   > ![Catalog Page](docs\images\Profile.png)
+   > ![Catalog Page](docs/images/Profile.png)
    >
    > 
    >
    > 
    >
-   > ![Catalog Page](docs\images\Cart.png)
+   > ![Catalog Page](docs/images/Cart.png)
    ## Database and migrations
    The backend uses PostgreSQL through TypeORM. Schema setup currently differs by service:
    - The user and order services have TypeORM `synchronize` enabled, so they synchronize entity schemas at startup.
