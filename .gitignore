@@ -17,7 +17,7 @@ coverage/
 !**/.env.template
 
 fonts/
-images/
+
 uploads/**
 logs/
 *.log
