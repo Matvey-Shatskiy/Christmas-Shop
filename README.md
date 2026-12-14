@@ -1,4 +1,4 @@
-1. # Christmas Shop
+ # Christmas Shop
    Christmas Shop is a full-stack marketplace where customers can browse a product catalog, manage a cart, and place orders. Sellers can publish and maintain their own listings. The application is split into a React frontend and a NestJS backend composed of an HTTP API gateway and three NATS-connected services.
 
    
